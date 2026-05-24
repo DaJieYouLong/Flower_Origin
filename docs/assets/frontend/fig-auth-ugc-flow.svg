@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" font-family="system-ui, Segoe UI, sans-serif">
+  <rect width="100%" height="100%" fill="#fcfcfb"/>
+  <text x="400" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#1b4332">Auth and UGC (high level)</text>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#40916c"/>
+    </marker>
+  </defs>
+  <g font-size="11" fill="#1b4332">
+    <rect x="30" y="70" width="100" height="44" rx="8" fill="#d8f3dc" stroke="#2d6a4f"/>
+    <text x="80" y="97" text-anchor="middle">Visitor</text>
+    <line x1="130" y1="92" x2="168" y2="92" stroke="#40916c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="170" y="70" width="100" height="44" rx="8" fill="#fff3bf" stroke="#bc6c25"/>
+    <text x="220" y="97" text-anchor="middle">/login</text>
+    <line x1="270" y1="92" x2="308" y2="92" stroke="#40916c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="310" y="70" width="120" height="44" rx="8" fill="#fff3bf" stroke="#bc6c25"/>
+    <text x="370" y="97" text-anchor="middle">/register</text>
+    <line x1="430" y1="92" x2="463" y2="92" stroke="#40916c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="465" y="70" width="130" height="44" rx="8" fill="#cde4ff" stroke="#457b9d"/>
+    <text x="530" y="92" text-anchor="middle"><tspan x="530" dy="0">Verify email</tspan></text>
+    <text x="530" y="107" text-anchor="middle" font-size="10" fill="#457b9d">/auth/verify-email</text>
+    <line x1="595" y1="92" x2="628" y2="92" stroke="#40916c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="630" y="55" width="140" height="74" rx="8" fill="#ffe5d9" stroke="#e76f51"/>
+    <text x="700" y="85" text-anchor="middle"><tspan x="700">UGC + review</tspan></text>
+    <text x="700" y="105" text-anchor="middle" font-size="10" fill="#7f3e2f">After contribution submit</text>
+    <text x="700" y="120" text-anchor="middle" font-size="9" fill="#9d6b53">/admin/reviews</text>
+  </g>
+  <text x="400" y="178" text-anchor="middle" font-size="10" fill="#6c757d">safeRedirect(redirect query); SRS REQ-MVP-ACCT-01</text>
+</svg>

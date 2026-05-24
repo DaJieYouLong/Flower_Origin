@@ -1,0 +1,20 @@
+---
+description: 执行 Flower_Origin 前端改动前必读 docs（需求不明时必须先查文档）
+globs:
+  - frontend/**/*
+alwaysApply: false
+---
+
+# 前端工作与 `docs/` 文档
+
+在 **`frontend/`** 下做任何实现、改路由/UI/接口假定前，若**不完全清楚业务或工程约定**，必须先阅读 **`docs/`** 中与前端相关的文档，并按依赖顺序对齐，避免自创路径、接口或渲染策略与规格不一致。
+
+**建议查阅顺序（可按任务裁剪）：**
+
+1. `docs/SRS-花卉知识网站-V1.md` — 能力与验收背景  
+2. `docs/前端-路由与页面功能.md` — URL、Tab、query、跳转与书签守恒  
+3. `docs/UI-基调与技术选型.md` — Tailwind/token、无障碍与视觉基调  
+4. `docs/前端-技术实施要点.md` — Nuxt 分层、`apiFetch`、鉴权 Cookie、SSR/ISR/routeRules  
+5. `docs/后端-API接口设计-V1.md` — 字段与 REST 草稿（最终以 OpenAPI 为准）
+
+开放式问题：先检索/阅读上述文档再改代码。

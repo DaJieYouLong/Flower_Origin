@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" font-family="system-ui, sans-serif">
+  <rect width="100%" height="100%" fill="#fafcf9"/>
+
+  <text x="450" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#1b4332">&#x4E09;&#x9875;&#x7EBF;&#x6846;&#x793A;&#x610F;&#xFF1A;&#x9996;&#x9875; &#x00B7; &#x6761;&#x76EE;&#x8BE6;&#x60C5; &#x00B7; &#x56FE;&#x9274;</text>
+
+  <g id="panel-home">
+    <rect x="24" y="48" width="268" height="232" rx="10" fill="#fff" stroke="#95d5b2" stroke-width="1.5"/>
+    <rect x="36" y="60" width="56" height="12" rx="2" fill="#d8f3dc"/>
+    <rect x="98" y="60" width="88" height="12" rx="2" fill="#e9edc9"/>
+    <rect x="192" y="60" width="88" height="12" rx="2" fill="#dbe7e5"/>
+    <text x="40" y="100" font-size="10" fill="#52796f">/</text>
+    <rect x="36" y="108" width="244" height="44" rx="4" fill="#f1faee"/>
+    <rect x="36" y="162" width="76" height="60" rx="4" fill="#e8f0e8"/>
+    <rect x="120" y="162" width="76" height="60" rx="4" fill="#e8f0e8"/>
+    <rect x="204" y="162" width="76" height="60" rx="4" fill="#e8f0e8"/>
+    <rect x="36" y="232" width="244" height="28" rx="4" fill="#f1faee"/>
+    <text x="158" y="292" text-anchor="middle" font-size="11" fill="#52796f" font-weight="600">&#x9996;&#x9875;</text>
+    <text x="158" y="308" text-anchor="middle" font-size="10" fill="#6c757d">/</text>
+  </g>
+
+  <g id="panel-entry">
+    <rect x="316" y="48" width="268" height="232" rx="10" fill="#fff" stroke="#40916c" stroke-width="2"/>
+    <text x="450" y="76" text-anchor="middle" font-size="11" fill="#344e41" font-weight="600">/p/:slug</text>
+    <rect x="330" y="86" width="240" height="28" rx="4" fill="#d8f3dc"/>
+    <rect x="330" y="122" width="112" height="72" rx="4" fill="#cce3de"/>
+    <rect x="450" y="122" width="120" height="34" rx="4" fill="#f1faee"/>
+    <rect x="450" y="162" width="120" height="32" rx="4" fill="#f1faee"/>
+    <rect x="330" y="206" width="54" height="26" rx="4" fill="#e9edc9"/>
+    <text x="357" y="223" text-anchor="middle" font-size="10" fill="#344e41">&#x767E;&#x79D1;</text>
+    <rect x="390" y="206" width="54" height="26" rx="4" fill="#e9edc9"/>
+    <text x="417" y="223" text-anchor="middle" font-size="10" fill="#344e41">&#x517B;&#x62A4;</text>
+    <rect x="450" y="206" width="54" height="26" rx="4" fill="#e9edc9"/>
+    <text x="477" y="223" text-anchor="middle" font-size="10" fill="#344e41">&#x56FE;&#x9274;</text>
+    <rect x="510" y="206" width="54" height="26" rx="4" fill="#fcd5ce"/>
+    <text x="537" y="223" text-anchor="middle" font-size="10" fill="#5c1f1f">&#x6765;&#x6E90;</text>
+    <rect x="330" y="238" width="240" height="26" rx="4" fill="#f8fbfa"/>
+    <text x="450" y="292" text-anchor="middle" font-size="11" fill="#52796f" font-weight="600">&#x6761;&#x76EE;&#x8BE6;&#x60C5;</text>
+    <text x="450" y="308" text-anchor="middle" font-size="10" fill="#6c757d">&#x9875;&#x5185; Tab &#x5207;&#x6362;&#x5185;&#x5BB9;&#x533A;</text>
+  </g>
+
+  <g id="panel-atlas">
+    <rect x="608" y="48" width="268" height="232" rx="10" fill="#fff" stroke="#95d5b2" stroke-width="1.5"/>
+    <text x="742" y="76" text-anchor="middle" font-size="11" fill="#344e41" font-weight="600">/atlas</text>
+    <rect x="622" y="88" width="240" height="22" rx="4" fill="#f1faee"/>
+    <rect x="622" y="118" width="96" height="102" rx="4" fill="#d8f3dc"/>
+    <rect x="726" y="118" width="136" height="102" rx="4" fill="#eef4ed"/>
+    <text x="630" y="152" font-size="9" fill="#1b4332" font-weight="600">&#x7B5B;&#x9009;</text>
+    <text x="758" y="152" font-size="9" fill="#1b4332" font-weight="600">&#x7ED3;&#x679C;</text>
+    <text x="630" y="248" font-size="9" fill="#52796f">
+      <tspan x="630" dy="0">&#x5DE6;&#x4FA7;&#x7B5B;&#x9009;&#xFF0C;&#x53F3;&#x4FA7;&#x5217;&#x8868;&#xFF08;&#x975E;&#x9876;&#x680F;&#x0020;Tab&#xFF09;&#x3002;</tspan>
+      <tspan x="630" dy="13">&#x6761;&#x4EF6;&#x5199;&#x5165;&#x0020;URL&#xFF0C;&#x4E66;&#x7B7E;&#x53EF;&#x5206;&#x4EAB;&#x3002;</tspan>
+    </text>
+    <text x="742" y="292" text-anchor="middle" font-size="11" fill="#52796f" font-weight="600">&#x56FE;&#x9274;</text>
+    <text x="742" y="308" text-anchor="middle" font-size="10" fill="#6c757d">/atlas</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+# 本地开发：仅 PostgreSQL。API 在本机 uvicorn 运行，见 CONTRIBUTING_BACKEND.md
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: flower_origin_db
+    environment:
+      POSTGRES_USER: flower
+      POSTGRES_PASSWORD: flower
+      POSTGRES_DB: flower
+    ports:
+      - "5433:5432"
+    volumes:
+      - flower_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flower -d flower"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  flower_pg_data:

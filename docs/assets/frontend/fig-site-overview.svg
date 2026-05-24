@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8faf5"/>
+      <stop offset="100%" stop-color="#eef4ed"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L10,4 z" fill="#74c69d"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="600" fill="#1a3d2e">Site route layers (overview)</text>
+  <rect x="280" y="55" width="260" height="48" rx="8" fill="#fff" stroke="#2d6a4f" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="410" y="85" text-anchor="middle" font-size="13" fill="#1b4332">/ home</text>
+  <rect x="40" y="130" width="150" height="40" rx="6" fill="#d8f3dc" stroke="#40916c"/>
+  <text x="115" y="155" text-anchor="middle" font-size="11" fill="#081c15">/browse</text>
+  <rect x="205" y="130" width="150" height="40" rx="6" fill="#d8f3dc" stroke="#40916c"/>
+  <text x="280" y="155" text-anchor="middle" font-size="11" fill="#081c15">/atlas</text>
+  <rect x="370" y="130" width="150" height="40" rx="6" fill="#d8f3dc" stroke="#40916c"/>
+  <text x="445" y="155" text-anchor="middle" font-size="11" fill="#081c15">/search</text>
+  <rect x="535" y="130" width="150" height="40" rx="6" fill="#d8f3dc" stroke="#40916c"/>
+  <text x="610" y="155" text-anchor="middle" font-size="11" fill="#081c15">/legal/*</text>
+  <rect x="700" y="130" width="80" height="40" rx="6" fill="#d8f3dc" stroke="#40916c"/>
+  <text x="740" y="155" text-anchor="middle" font-size="10" fill="#081c15">404/500</text>
+  <rect x="285" y="210" width="250" height="44" rx="8" fill="#fff" stroke="#1b4332" stroke-width="2" filter="url(#shadow)"/>
+  <text x="410" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#1b4332">/p/:slug entry</text>
+  <path d="M410 103 L410 118" stroke="#74c69d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M320 103 L115 130" stroke="#74c69d" stroke-width="1.5" fill="none"/>
+  <path d="M380 103 L280 130" stroke="#74c69d" stroke-width="1.5" fill="none"/>
+  <path d="M410 103 L445 130" stroke="#74c69d" stroke-width="1.5" fill="none"/>
+  <path d="M500 103 L610 130" stroke="#74c69d" stroke-width="1.5" fill="none"/>
+  <path d="M115 170 L350 210" stroke="#95d5b2" stroke-width="1.2" fill="none"/>
+  <path d="M280 170 L380 210" stroke="#95d5b2" stroke-width="1.2" fill="none"/>
+  <path d="M445 170 L410 210" stroke="#95d5b2" stroke-width="1.2" fill="none"/>
+  <text x="410" y="295" text-anchor="middle" font-size="11" fill="#52796f" font-weight="600">Authenticated / sensitive (sketch)</text>
+  <rect x="140" y="310" width="120" height="36" rx="6" fill="#e9c46a" stroke="#bc6c25" fill-opacity="0.85"/>
+  <text x="200" y="332" text-anchor="middle" font-size="11" fill="#3d2914">/login</text>
+  <rect x="280" y="310" width="120" height="36" rx="6" fill="#e9c46a" stroke="#bc6c25" fill-opacity="0.85"/>
+  <text x="340" y="332" text-anchor="middle" font-size="11" fill="#3d2914">/register</text>
+  <rect x="420" y="310" width="120" height="36" rx="6" fill="#e9c46a" stroke="#bc6c25" fill-opacity="0.85"/>
+  <text x="480" y="332" text-anchor="middle" font-size="11" fill="#3d2914">/me/*</text>
+  <rect x="560" y="310" width="120" height="36" rx="6" fill="#e9c46a" stroke="#bc6c25" fill-opacity="0.85"/>
+  <text x="620" y="332" text-anchor="middle" font-size="11" fill="#3d2914">/admin/*</text>
+  <path d="M410 254 L410 275" stroke="#ccd5ae" stroke-width="1"/>
+  <path d="M200 294 L620 294" stroke="#ccd5ae" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="32" y="125" font-size="10" fill="#52796f">Public</text>
+</svg>
