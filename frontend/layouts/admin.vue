@@ -7,6 +7,8 @@
         <NuxtLink class="rounded px-2 py-1 text-ink-muted hover:bg-primary-muted/40 hover:text-ink" to="/admin">仪表盘</NuxtLink>
         <NuxtLink class="rounded px-2 py-1 text-ink-muted hover:bg-primary-muted/40 hover:text-ink" to="/admin/articles">条目管理</NuxtLink>
         <NuxtLink class="rounded px-2 py-1 text-ink-muted hover:bg-primary-muted/40 hover:text-ink" to="/admin/reviews">审核队列</NuxtLink>
+        <NuxtLink class="rounded px-2 py-1 text-ink-muted hover:bg-primary-muted/40 hover:text-ink" to="/admin/reports">举报管理</NuxtLink>
+        <NuxtLink class="rounded px-2 py-1 text-ink-muted hover:bg-primary-muted/40 hover:text-ink" to="/admin/audit">审计日志</NuxtLink>
         <NuxtLink class="rounded px-2 py-1 text-ink-muted hover:bg-primary-muted/40 hover:text-ink" to="/">← 前台</NuxtLink>
       </nav>
     </aside>

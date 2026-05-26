@@ -21,6 +21,12 @@ export function useApiFetch() {
       }
       options.headers = headers
     },
+    onResponseError({ response }) {
+      if (response.status === 401 && import.meta.client) {
+        const { handleSessionExpired } = useAuth()
+        handleSessionExpired()
+      }
+    },
   })
 }
 

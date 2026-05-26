@@ -14,6 +14,17 @@ FastAPI + PostgreSQL 16（Async SQLAlchemy 2 + Alembic）。
 | 数据库迁移 | `alembic/versions/001_create_articles.py` |
 | 示例数据 | `scripts/seed_m0_article.py` → `slug=demo-lian` |
 
+## M1 已交付
+
+| 能力 | 路径 |
+|------|------|
+| 注册 / 登录 / 登出 | `POST /api/v1/auth/register` · `login` · `logout` |
+| 邮箱验证 / 重置密码 | `POST /api/v1/auth/verify-email` · `forgot-password` · `reset-password` |
+| 当前用户 | `GET /api/v1/me` · `POST /api/v1/me/password` |
+| Admin 条目 CRUD | `POST/PATCH/DELETE /api/v1/admin/articles` |
+| 数据库迁移 | `002_create_users_and_user_tokens.py` |
+| 管理员种子 | `scripts/seed_m1_admin.py` → `admin@example.com` |
+
 ## 快速开始
 
 **1. 启动 Postgres（仓库根目录）**
@@ -50,11 +61,13 @@ python -m venv .venv
 # uv
 uv run alembic upgrade head
 uv run python scripts/seed_m0_article.py
+uv run python scripts/seed_m1_admin.py
 uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 # 或 venv
 .\.venv\Scripts\alembic upgrade head
 .\.venv\Scripts\python scripts/seed_m0_article.py
+.\.venv\Scripts\python scripts/seed_m1_admin.py
 .\.venv\Scripts\uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 

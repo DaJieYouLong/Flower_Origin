@@ -3,10 +3,11 @@
   "private": true,
   "scripts": {
     "dev": "pnpm --filter frontend dev",
-    "dev:backend": "cd backend && uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:backend": "cd backend && .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
     "build": "pnpm --filter frontend build",
     "generate": "pnpm --filter frontend generate",
     "preview": "pnpm --filter frontend preview",
-    "typecheck": "pnpm --filter frontend typecheck"
+    "typecheck": "pnpm --filter frontend typecheck",
+    "openapi:types": "pnpm --filter frontend openapi:types"
   }
 }

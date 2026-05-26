@@ -31,7 +31,10 @@ export default defineNuxtConfig({
     '/legal/**': { prerender: true },
     '/p/**': { swr: 300 },
     '/me/**': { ssr: false },
-    '/admin/**': { ssr: true },
+    '/admin/**': { ssr: false },
+    '/login': { ssr: false },
+    '/register': { ssr: false },
+    '/auth/**': { ssr: false },
   },
 
   typescript: {

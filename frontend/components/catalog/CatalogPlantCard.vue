@@ -6,7 +6,7 @@
     <div class="relative aspect-[5/3] w-full overflow-hidden bg-surface-base">
       <div class="absolute inset-0" :style="{ backgroundImage: record.coverFallback }" aria-hidden="true" />
       <img
-        v-if="!imgBroken"
+        v-if="record.coverPhoto && !imgBroken"
         :src="record.coverPhoto"
         alt=""
         width="640"

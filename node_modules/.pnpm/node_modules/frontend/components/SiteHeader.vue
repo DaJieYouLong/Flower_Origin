@@ -50,19 +50,26 @@
             <div class="relative">
               <details class="group">
                 <summary class="cursor-pointer list-none text-ink">
-                  {{ user.displayName }}
+                  {{ displayName }}
                 </summary>
                 <div class="absolute right-0 z-50 mt-3 w-48 rounded-xl border border-edge bg-surface-elevated py-2 text-sm shadow-sm">
                   <NuxtLink class="block px-3 py-2 hover:bg-primary-muted/30" to="/me/account">帐户与安全</NuxtLink>
                   <NuxtLink class="block px-3 py-2 hover:bg-primary-muted/30" to="/me/favorites">我的收藏</NuxtLink>
-                  <NuxtLink class="block px-3 py-2 hover:bg-primary-muted/30" to="/admin">管理后台</NuxtLink>
+                  <NuxtLink
+                    v-if="user.role === 'admin'"
+                    class="block px-3 py-2 hover:bg-primary-muted/30"
+                    to="/admin"
+                  >
+                    管理后台
+                  </NuxtLink>
                   <hr class="my-1 border-edge">
                   <button
                     type="button"
-                    class="block w-full px-3 py-2 text-left hover:bg-danger/10 hover:text-danger"
-                    @click="signOutPlaceholder"
+                    class="block w-full px-3 py-2 text-left hover:bg-danger/10 hover:text-danger disabled:opacity-60"
+                    :disabled="signingOut"
+                    @click="onSignOut"
                   >
-                    退出（占位）
+                    {{ signingOut ? '退出中…' : '退出登录' }}
                   </button>
                 </div>
               </details>
@@ -97,6 +104,10 @@ const query = ref('')
 const router = useRouter()
 const route = useRoute()
 const user = useAuthUser()
+const { logout } = useAuth()
+const signingOut = ref(false)
+
+const displayName = computed(() => (user.value ? userDisplayLabel(user.value) : ''))
 
 watch(
   () => route.fullPath,
@@ -117,8 +128,14 @@ function onSubmit() {
   router.push({ path: '/search', query: { q: query.value } })
 }
 
-function signOutPlaceholder() {
-  user.value = null
-  reloadNuxtApp({ path: '/' })
+async function onSignOut() {
+  signingOut.value = true
+  try {
+    await logout()
+    await reloadNuxtApp({ path: '/' })
+  }
+  finally {
+    signingOut.value = false
+  }
 }
 </script>

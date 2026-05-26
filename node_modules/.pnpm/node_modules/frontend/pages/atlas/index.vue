@@ -15,8 +15,9 @@
           花期与形态筛选
         </h1>
         <p class="mt-4 text-base leading-relaxed text-ink-muted">
-          组合条件须可书签分享（《前端路由》§2.3）；<code class="rounded bg-primary-muted/30 px-1.5 py-0.5 text-xs">md</code> 以下用折叠面板收起筛选。
-          当前结果为五章策展占位；更多形态枚举与筛选 AND/OR：<strong class="font-medium text-ink">暂缺</strong>（参见 SRS §7.5.2 及技术设计）。
+          组合条件可书签分享（《前端路由》§2.3）；数据来自
+          <code class="rounded bg-primary-muted/30 px-1.5 py-0.5 text-xs">GET /api/v1/atlas/articles</code>。
+          季节标签多选为 OR，与生活型等字段 AND 组合。
         </p>
       </div>
     </header>
@@ -26,7 +27,7 @@
         class="hidden h-fit flex-col rounded-2xl border border-edge bg-surface-elevated/95 p-5 shadow-sm ring-1 ring-edge/60 lg:flex"
         aria-label="图鉴筛选"
       >
-        <AtlasFilterForm />
+        <CatalogAtlasFilterForm />
       </aside>
 
       <details class="group rounded-2xl border border-edge bg-surface-elevated/95 lg:hidden">
@@ -37,104 +38,120 @@
           <span class="rounded-full bg-primary-muted/55 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">展开</span>
         </summary>
         <div class="border-t border-edge p-4">
-          <AtlasFilterForm />
+          <CatalogAtlasFilterForm />
         </div>
       </details>
 
       <div class="min-w-0 space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-edge pb-4">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-              占位结果集
-            </p>
-            <p class="mt-2 text-lg font-semibold text-ink">
-              {{ filteredPlants.length }} 条物种卡片
-              <span
-                v-if="filteredPlants.length < CURATED_CATALOG.length && filteredPlants.length > 0"
-                class="ml-2 text-sm font-normal text-ink-muted"
-              >（已收窄）</span>
-            </p>
-          </div>
-          <button
-            v-if="hasActiveFilters"
-            type="button"
-            class="min-h-[44px] shrink-0 rounded-xl border border-edge bg-surface-base px-4 text-sm font-medium text-ink transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            @click="resetFilters"
-          >
-            重置筛选
-          </button>
+        <div
+          v-if="listPending"
+          class="rounded-xl border border-edge bg-surface-elevated py-14 text-center text-sm text-ink-muted"
+        >
+          正在加载图鉴列表…
         </div>
 
-        <div v-if="filteredPlants.length" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <CatalogPlantCard
-            v-for="row in filteredPlants"
-            :key="row.slug"
-            :record="row"
-            variant="atlas"
-          />
-        </div>
         <div
-          v-else
-          class="rounded-2xl border border-dashed border-edge bg-surface-elevated/70 px-6 py-16 text-center"
+          v-else-if="listError"
+          class="rounded-xl border border-dashed border-edge bg-surface-elevated px-4 py-8 text-center text-sm text-ink-muted"
         >
-          <p class="text-base font-medium text-ink">
-            无符合当前筛选的占位条目
-          </p>
-          <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
-            策展库仅五种花卉；可重置筛选或弱化条件（降级引导精神见 FR-SEARCH-04）。
-          </p>
-          <button
-            type="button"
-            class="mt-8 inline-flex min-h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90"
-            @click="resetFilters"
-          >
-            重置筛选
-          </button>
+          图鉴列表加载失败，请确认后端已执行迁移 005 与 <code class="text-xs">seed_m2_browse.py</code>。
         </div>
+
+        <template v-else-if="listData">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-edge pb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                图鉴结果
+              </p>
+              <p class="mt-2 text-lg font-semibold text-ink">
+                {{ listData.total }} 条物种卡片
+                <span
+                  v-if="hasActiveFilters && listData.total > 0"
+                  class="ml-2 text-sm font-normal text-ink-muted"
+                >（已收窄）</span>
+              </p>
+            </div>
+            <NuxtLink
+              v-if="hasActiveFilters"
+              :to="buildAtlasLocation({ page: 1, bloom_season: undefined, plant_habit: undefined })"
+              replace
+              class="min-h-[44px] shrink-0 rounded-xl border border-edge bg-surface-base px-4 text-sm font-medium text-ink transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              重置筛选
+            </NuxtLink>
+          </div>
+
+          <div v-if="catalogRows.length" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <CatalogPlantCard
+              v-for="row in catalogRows"
+              :key="row.slug"
+              :record="row"
+              variant="atlas"
+            />
+          </div>
+
+          <div
+            v-else
+            class="rounded-2xl border border-dashed border-edge bg-surface-elevated/70 px-6 py-16 text-center"
+          >
+            <p class="text-base font-medium text-ink">
+              无符合当前筛选的条目
+            </p>
+            <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+              可重置筛选或放宽条件（例如只选季节、不选生活型）。
+            </p>
+            <NuxtLink
+              :to="buildAtlasLocation({ page: 1, bloom_season: undefined, plant_habit: undefined })"
+              replace
+              class="mt-8 inline-flex min-h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90"
+            >
+              重置筛选
+            </NuxtLink>
+          </div>
+
+          <nav
+            v-if="listData.total_pages > 1"
+            class="flex flex-wrap items-center justify-center gap-3 pt-2"
+            aria-label="分页"
+          >
+            <NuxtLink
+              v-if="listData.page > 1"
+              :to="buildAtlasLocation({ page: listData.page - 1 })"
+              replace
+              class="inline-flex min-h-10 items-center rounded-xl border border-edge bg-surface-base px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+            >
+              上一页
+            </NuxtLink>
+            <span class="text-sm text-ink-muted">
+              第 {{ listData.page }} / {{ listData.total_pages }} 页
+            </span>
+            <NuxtLink
+              v-if="listData.page < listData.total_pages"
+              :to="buildAtlasLocation({ page: listData.page + 1 })"
+              replace
+              class="inline-flex min-h-10 items-center rounded-xl border border-edge bg-surface-base px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+            >
+              下一页
+            </NuxtLink>
+          </nav>
+        </template>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-  CURATED_CATALOG,
-  queryParamStr,
-  BLOOM_SEASON_OPTIONS,
-  PLANT_HABIT_FILTER_OPTIONS,
-} from '~/constants/curated-catalog'
+import { atlasArticleToCatalogRecord } from '~/utils/articleCatalog'
 
-const route = useRoute()
+const { listQuery, hasActiveFilters, buildAtlasLocation } = useAtlasQuery()
+const { data: listData, pending: listPending, error: listError } = await useAtlasArticleList(listQuery)
 
-const selectedSeason = computed(() => {
-  const s = queryParamStr(route.query.season)
-  return s && BLOOM_SEASON_OPTIONS.includes(s as (typeof BLOOM_SEASON_OPTIONS)[number]) ? s : undefined
-})
-
-const selectedHabit = computed(() => {
-  const h = queryParamStr(route.query.habit)
-  return h && (PLANT_HABIT_FILTER_OPTIONS as readonly string[]).includes(h) ? h : undefined
-})
-
-const hasActiveFilters = computed(() => !!(selectedSeason.value || selectedHabit.value))
-
-const filteredPlants = computed(() => {
-  let list = [...CURATED_CATALOG]
-  const s = selectedSeason.value
-  const h = selectedHabit.value
-  if (s)
-    list = list.filter(row => row.bloomSeasonTags.includes(s))
-  if (h)
-    list = list.filter(row => row.plantHabit === h)
-  return list
-})
-
-function resetFilters() {
-  void navigateTo({ path: '/atlas', query: {} }, { replace: true })
-}
+const catalogRows = computed(() =>
+  (listData.value?.items ?? []).map(atlasArticleToCatalogRecord),
+)
 
 useSiteSeo({
   title: '图鉴',
-  description: '按花期与植株形态筛选植物图鉴；五种策展占位，完整筛选与分页待 API。',
+  description: '按花期季节与生活型筛选植物图鉴，数据来自 OpenAPI 图鉴列表。',
 })
 </script>

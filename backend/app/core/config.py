@@ -22,10 +22,41 @@ class Settings(BaseSettings):
     )
     jwt_secret: str = Field(default="CHANGE_ME", alias="JWT_SECRET")
     jwt_cookie_name: str = Field(default="session", alias="JWT_COOKIE_NAME")
+    jwt_expire_hours: int = Field(default=24, alias="JWT_EXPIRE_HOURS")
+    mail_backend: str = Field(default="console", alias="MAIL_BACKEND")
+    site_base_url: str = Field(default="http://127.0.0.1:3000", alias="SITE_BASE_URL")
+    password_min_length: int = Field(default=8, alias="PASSWORD_MIN_LENGTH")
+    article_body_zh_max_chars: int = Field(default=80_000, alias="ARTICLE_BODY_ZH_MAX_CHARS")
+    article_sources_max_count: int = Field(default=30, alias="ARTICLE_SOURCES_MAX_COUNT")
+    article_disclaimer_enabled: bool = Field(default=True, alias="ARTICLE_DISCLAIMER_ENABLED")
+    contribution_payload_max_bytes: int = Field(default=256_000, alias="CONTRIBUTION_PAYLOAD_MAX_BYTES")
+    contribution_daily_limit: int = Field(default=10, alias="CONTRIBUTION_DAILY_LIMIT")
+    report_description_max_chars: int = Field(default=2_000, alias="REPORT_DESCRIPTION_MAX_CHARS")
+    reports_daily_limit: int = Field(default=20, alias="REPORTS_DAILY_LIMIT")
+    article_images_max_count: int = Field(default=24, alias="ARTICLE_IMAGES_MAX_COUNT")
+    article_image_max_bytes: int = Field(default=8_388_608, alias="ARTICLE_IMAGE_MAX_BYTES")
+    article_image_allowed_mime: str = Field(
+        default="image/jpeg,image/png,image/webp",
+        alias="ARTICLE_IMAGE_ALLOWED_MIME",
+    )
+    storage_backend: str = Field(default="local", alias="STORAGE_BACKEND")
+    storage_local_root: str = Field(default="./storage", alias="STORAGE_LOCAL_ROOT")
+    storage_public_base_url: str = Field(
+        default="http://127.0.0.1:8000/media",
+        alias="STORAGE_PUBLIC_BASE_URL",
+    )
+
+    @property
+    def allowed_image_mimes(self) -> set[str]:
+        return {mime.strip() for mime in self.article_image_allowed_mime.split(",") if mime.strip()}
 
     @property
     def is_development(self) -> bool:
         return self.environment.lower() in {"development", "dev", "local"}
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.lower() in {"production", "prod"}
 
     @property
     def cors_origins(self) -> list[str]:

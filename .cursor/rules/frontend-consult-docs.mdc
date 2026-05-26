@@ -1,5 +1,5 @@
 ---
-description: 执行 Flower_Origin 前端改动前必读 docs（需求不明时必须先查文档）
+description: 前端改动前必读 docs（全局规则见 docs-first-development.mdc）
 globs:
   - frontend/**/*
 alwaysApply: false
@@ -7,14 +7,15 @@ alwaysApply: false
 
 # 前端工作与 `docs/` 文档
 
-在 **`frontend/`** 下做任何实现、改路由/UI/接口假定前，若**不完全清楚业务或工程约定**，必须先阅读 **`docs/`** 中与前端相关的文档，并按依赖顺序对齐，避免自创路径、接口或渲染策略与规格不一致。
+全局约定：**任何前端开发前先查 `docs/`**（见 `.cursor/rules/docs-first-development.mdc`）。
 
-**建议查阅顺序（可按任务裁剪）：**
+在 **`frontend/`** 下做实现前，按任务阅读：
 
-1. `docs/SRS-花卉知识网站-V1.md` — 能力与验收背景  
-2. `docs/前端-路由与页面功能.md` — URL、Tab、query、跳转与书签守恒  
-3. `docs/UI-基调与技术选型.md` — Tailwind/token、无障碍与视觉基调  
-4. `docs/前端-技术实施要点.md` — Nuxt 分层、`apiFetch`、鉴权 Cookie、SSR/ISR/routeRules  
-5. `docs/后端-API接口设计-V1.md` — 字段与 REST 草稿（最终以 OpenAPI 为准）
+1. `docs/文档索引-V1.md` §2.3  
+2. `docs/前端-路由与页面功能.md`  
+3. `docs/全栈对齐-契约矩阵-V1.md` §4～§5  
+4. `docs/前端-技术实施要点.md`  
+5. `docs/UI-基调与技术选型.md`  
+6. OpenAPI / `frontend/types/api.generated.ts`
 
 开放式问题：先检索/阅读上述文档再改代码。
