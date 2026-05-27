@@ -469,6 +469,8 @@ const coverPhoto = computed(() =>
   apiArticle.value?.cover_url ?? mockEntry.value?.coverPhoto,
 )
 
+const ogImageUrl = computed(() => coverPhoto.value?.trim() || undefined)
+
 const coverFallback = computed(() =>
   mockEntry.value?.coverFallback ?? DEFAULT_COVER_FALLBACK,
 )
@@ -602,6 +604,12 @@ useSiteSeo({
   }),
   canonicalPath: computed(() => `/p/${slug.value}`),
   ogType: 'article',
+  ogImage: ogImageUrl,
+})
+
+useArticleJsonLd({
+  article: apiArticle,
+  slug,
 })
 
 /** ISR/SWR：`nuxt.config` routeRules 已配置 `/p/**` */

@@ -2,6 +2,7 @@ import logging
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
@@ -10,6 +11,7 @@ from app.db.session import get_db
 from app.models.user import User
 from app.schemas.admin_article import PurgeArticleRequest, PurgeArticleResponse
 from app.services import admin_article as admin_article_service
+from app.services import cache_purge as cache_purge_service
 
 logger = logging.getLogger(__name__)
 
@@ -18,17 +20,21 @@ router = APIRouter(prefix="/admin/cache", tags=["admin-cache"])
 
 @router.post(
     "/purge-article",
-    status_code=status.HTTP_501_NOT_IMPLEMENTED,
     response_model=PurgeArticleResponse,
     summary="请求失效条目前台缓存（FR-ADM-05）",
-    description="开发环境返回 501 并写日志；staging 起接入 Hosting/CDN purge。",
+    description="开发环境默认 501；配置 PURGE_WEBHOOK_SECRET 后向 Nuxt 内部端点发送失效请求。",
+    responses={
+        200: {"description": "purge webhook 已调用"},
+        501: {"description": "purge 未配置（开发默认）"},
+        502: {"description": "purge webhook 调用失败"},
+    },
 )
 async def purge_article_cache(
     body: PurgeArticleRequest,
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
     _admin: User = Depends(require_admin),
-) -> PurgeArticleResponse:
+) -> JSONResponse:
     if not body.slug and not body.article_id:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -44,16 +50,13 @@ async def purge_article_cache(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="article_not_found")
         slug = article.slug
 
-    logger.info(
-        "ISR purge requested (not configured): slug=%s article_id=%s env=%s",
-        slug,
-        article_id,
-        settings.environment,
-    )
-
-    return PurgeArticleResponse(
-        status="not_implemented",
-        message="purge_not_configured",
+    assert slug is not None
+    outcome = await cache_purge_service.purge_article_cache(
+        settings=settings,
         slug=slug,
         article_id=article_id,
+    )
+    return JSONResponse(
+        status_code=outcome.status_code,
+        content=outcome.body.model_dump(mode="json"),
     )

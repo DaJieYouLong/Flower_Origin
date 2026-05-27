@@ -11,6 +11,7 @@ from app.api.v1.endpoints import (
     me_notes,
     media,
     reports,
+    search,
 )
 from app.api.v1.endpoints.admin import article_images as admin_article_images
 from app.api.v1.endpoints.admin import articles as admin_articles
@@ -24,6 +25,7 @@ api_v1_router.include_router(me_favorites.router)
 api_v1_router.include_router(me_notes.router)
 api_v1_router.include_router(me_contributions.router)
 api_v1_router.include_router(reports.router)
+api_v1_router.include_router(search.router)
 api_v1_router.include_router(articles.router)
 api_v1_router.include_router(atlas.router)
 api_v1_router.include_router(media.router)

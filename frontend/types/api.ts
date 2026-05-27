@@ -79,6 +79,13 @@ export type {
   MorphologySummary,
 } from '~/constants/atlas-api'
 
+export type {
+  SearchListQuery,
+  SearchResponse,
+  SearchResultItem,
+  SearchSort,
+} from '~/constants/search-api'
+
 export type ApiValidationErrorItem = {
   loc: (string | number)[]
   msg: string

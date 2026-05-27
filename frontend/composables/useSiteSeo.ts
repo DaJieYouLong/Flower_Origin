@@ -8,6 +8,7 @@ export function useSiteSeo(payload: {
   description?: MaybeRefOrGetter<string | undefined>
   canonicalPath?: MaybeRefOrGetter<string | undefined>
   ogType?: 'website' | 'article'
+  ogImage?: MaybeRefOrGetter<string | undefined>
   robots?: MaybeRefOrGetter<string | undefined>
 }) {
   const route = useRoute()
@@ -25,6 +26,7 @@ export function useSiteSeo(payload: {
 
   const title = computed(() => toValue(payload.title))
   const description = computed(() => (payload.description !== undefined ? toValue(payload.description) : undefined))
+  const ogImage = computed(() => (payload.ogImage !== undefined ? toValue(payload.ogImage) : undefined))
   const robots = computed(() => (payload.robots !== undefined ? toValue(payload.robots) : undefined))
 
   useSeoMeta({
@@ -35,6 +37,7 @@ export function useSiteSeo(payload: {
     ogDescription: description,
     ogType: payload.ogType ?? 'website',
     ogUrl: canonicalHref,
+    ogImage,
   })
 
   useHead({

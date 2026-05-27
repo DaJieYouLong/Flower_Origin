@@ -15,102 +15,179 @@
           {{ headingTitle }}
         </h1>
         <p class="mt-4 text-base leading-relaxed text-ink-muted">
-          后端 <code class="rounded bg-primary-muted/30 px-1.5 py-0.5 text-xs">q</code>、分页与摘要高亮未接入；当前<strong class="font-medium text-ink">仅本地匹配</strong>五种策展条目名称 / 花语 / slug，其它字段与纠错：
-          <span class="font-medium text-ink">暂缺</span>。
+          结果来自 <code class="rounded bg-primary-muted/30 px-1.5 py-0.5 text-xs">GET /api/v1/search</code>，
+          支持关键词、分页与 <code class="rounded bg-primary-muted/30 px-1.5 py-0.5 text-xs">sort</code>（相关度 / 更新时间）。
         </p>
         <p class="mt-3 text-sm text-ink-muted">
-          请输入后使用页面<strong class="font-medium text-ink">顶部搜索框</strong>提交 → 跳转本页携带 <code class="rounded bg-edge/35 px-1 text-xs">?q=</code>。
+          在页面<strong class="font-medium text-ink">顶部搜索框</strong>提交后会回到本页并携带
+          <code class="rounded bg-edge/35 px-1 text-xs">?q=</code>。
         </p>
       </div>
     </header>
 
-    <!-- 无关键词：引导 -->
-    <section v-if="!queryNormalized" aria-labelledby="search-hint-heading" class="space-y-8">
+    <section v-if="!q && !hasStructuredFilters" aria-labelledby="search-hint-heading" class="space-y-8">
       <h2 id="search-hint-heading" class="text-lg font-semibold text-ink">
-        在顶栏提交关键词后会回到本页的 <span class="whitespace-nowrap"><code class="rounded bg-edge/40 px-1.5 py-px text-sm">?q=</code></span>
+        输入关键词后开始检索
       </h2>
-      <p class="max-w-prose text-sm leading-relaxed text-ink-muted">
-        热门词、纠错与同科推荐：<span class="font-medium text-ink">暂缺</span>（FR-SEARCH-04）。可先试读策展精选：
-      </p>
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <CatalogPlantCard
-          v-for="row in CURATED_CATALOG"
-          :key="row.slug"
-          :record="row"
-          variant="browse"
-        />
+      <ul
+        v-if="searchData?.suggestions?.length"
+        class="max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted"
+      >
+        <li v-for="(tip, index) in searchData.suggestions" :key="index">
+          {{ tip }}
+        </li>
+      </ul>
+      <div class="flex flex-wrap gap-3">
+        <NuxtLink
+          class="inline-flex min-h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90"
+          to="/browse"
+        >
+          百科浏览
+        </NuxtLink>
+        <NuxtLink
+          class="inline-flex min-h-11 items-center rounded-xl border border-edge bg-surface-base px-6 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+          to="/atlas"
+        >
+          打开图鉴
+        </NuxtLink>
       </div>
     </section>
 
-    <!-- 有关键词：占位结果 -->
     <section v-else class="space-y-6">
-      <div class="rounded-xl border border-edge bg-surface-elevated/95 px-4 py-4 text-sm leading-relaxed text-ink-muted shadow-sm ring-1 ring-edge/60">
-        未启用全文检索；下列为<strong class="font-medium text-ink">策展数据</strong>中与「{{ queryNormalized }}」<strong class="font-medium text-ink">部分匹配</strong>的条目。命中摘要 <code class="rounded bg-edge/35 px-1 text-xs">&lt;mark&gt;</code>：<span class="font-medium text-ink">暂缺</span>。
+      <div
+        v-if="searchPending"
+        class="rounded-xl border border-edge bg-surface-elevated py-14 text-center text-sm text-ink-muted"
+      >
+        正在搜索…
       </div>
 
-      <div v-if="searchHits.length" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <CatalogPlantCard
-          v-for="row in searchHits"
-          :key="row.slug"
-          :record="row"
-          variant="browse"
-        />
+      <div
+        v-else-if="searchError"
+        class="rounded-xl border border-dashed border-edge bg-surface-elevated px-4 py-8 text-center text-sm text-ink-muted"
+      >
+        搜索请求失败，请确认后端已启动且已执行迁移 014。
       </div>
 
-      <div v-else class="rounded-2xl border border-dashed border-accent-warm/50 bg-accent-warm/10 px-6 py-14 text-center">
-        <p class="text-lg font-semibold text-ink">
-          策展库中暂无匹配占位
-        </p>
-        <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
-          精简检索词或前往百科浏览／图鉴；真实搜索与<strong class="font-medium text-ink">相关推荐暂缺</strong>。
-        </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          <NuxtLink
-            class="inline-flex min-h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90"
-            to="/browse"
-          >
-            百科浏览
-          </NuxtLink>
-          <NuxtLink
-            class="inline-flex min-h-11 items-center rounded-xl border border-edge bg-surface-base px-6 text-sm font-medium text-ink hover:border-primary hover:text-primary"
-            to="/atlas"
-          >
-            打开图鉴
-          </NuxtLink>
+      <template v-else-if="searchData">
+        <div class="rounded-xl border border-edge bg-surface-elevated/95 px-4 py-4 text-sm leading-relaxed text-ink-muted shadow-sm ring-1 ring-edge/60">
+          共 <strong class="font-medium text-ink">{{ searchData.total }}</strong> 条命中；
+          当前第 <strong class="font-medium text-ink">{{ searchData.page }}</strong> /
+          {{ searchData.total_pages || 1 }} 页
         </div>
-      </div>
+
+        <ul
+          v-if="searchData.suggestions.length && searchData.items.length === 0"
+          class="max-w-prose list-disc space-y-2 pl-5 text-sm text-ink-muted"
+        >
+          <li v-for="(tip, index) in searchData.suggestions" :key="`s-${index}`">
+            {{ tip }}
+          </li>
+        </ul>
+
+        <div v-if="resultRows.length" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            v-for="row in resultRows"
+            :key="row.slug"
+            class="space-y-2"
+          >
+            <CatalogPlantCard
+              :record="row.catalog"
+              variant="browse"
+            />
+            <p
+              v-if="row.snippetHtml"
+              class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted"
+              v-html="row.snippetHtml"
+            />
+          </div>
+        </div>
+
+        <div
+          v-else
+          class="rounded-2xl border border-dashed border-accent-warm/50 bg-accent-warm/10 px-6 py-14 text-center"
+        >
+          <p class="text-lg font-semibold text-ink">
+            未找到匹配条目
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <NuxtLink
+              class="inline-flex min-h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90"
+              to="/browse"
+            >
+              百科浏览
+            </NuxtLink>
+            <NuxtLink
+              class="inline-flex min-h-11 items-center rounded-xl border border-edge bg-surface-base px-6 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+              to="/atlas"
+            >
+              打开图鉴
+            </NuxtLink>
+          </div>
+        </div>
+
+        <nav
+          v-if="searchData.total_pages > 1"
+          class="flex flex-wrap items-center justify-center gap-3 pt-2"
+          aria-label="分页"
+        >
+          <NuxtLink
+            v-if="searchData.page > 1"
+            :to="buildSearchLocation({ page: searchData.page - 1 })"
+            replace
+            class="inline-flex min-h-10 items-center rounded-xl border border-edge bg-surface-base px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+          >
+            上一页
+          </NuxtLink>
+          <span class="text-sm text-ink-muted">
+            第 {{ searchData.page }} / {{ searchData.total_pages }} 页
+          </span>
+          <NuxtLink
+            v-if="searchData.page < searchData.total_pages"
+            :to="buildSearchLocation({ page: searchData.page + 1 })"
+            replace
+            class="inline-flex min-h-10 items-center rounded-xl border border-edge bg-surface-base px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+          >
+            下一页
+          </NuxtLink>
+        </nav>
+      </template>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { CURATED_CATALOG } from '~/constants/curated-catalog'
+import { articleSummaryToCatalogRecord } from '~/utils/articleCatalog'
+import { highlightQueryInText } from '~/utils/searchHighlight'
 
-const route = useRoute()
+const { q, listQuery, buildSearchLocation, hasStructuredFilters } = useSearchQuery()
 
-const queryNormalized = computed(() => {
-  const raw = typeof route.query.q === 'string' ? route.query.q.trim() : ''
-  return raw.length ? raw : ''
+const { data: searchData, pending: searchPending, error: searchError } = await useSearchResults(listQuery)
+
+const headingTitle = computed(() => {
+  if (q.value)
+    return `「${q.value}」的搜索结果`
+  if (hasStructuredFilters.value)
+    return '筛选结果'
+  return '全站检索'
 })
 
-const headingTitle = computed(() =>
-  queryNormalized.value ? `「${queryNormalized.value}」策展内匹配` : '全站检索',
+const resultRows = computed(() =>
+  (searchData.value?.items ?? []).map((item) => {
+    const catalog = articleSummaryToCatalogRecord(item)
+    const snippet = item.match_snippet?.trim()
+    return {
+      slug: item.slug,
+      catalog: {
+        ...catalog,
+        introversion: snippet || catalog.introversion,
+      },
+      snippetHtml: snippet ? highlightQueryInText(snippet, q.value) : null,
+    }
+  }),
 )
 
-const searchHits = computed(() => {
-  const q = queryNormalized.value.toLowerCase()
-  if (!q)
-    return []
-  return CURATED_CATALOG.filter(
-    row =>
-      row.commonName.toLowerCase().includes(q)
-      || row.slug.toLowerCase().includes(q)
-      || row.floriography.toLowerCase().includes(q),
-  )
-})
-
 useSiteSeo({
-  title: computed(() => (queryNormalized.value ? `搜索 · ${queryNormalized.value}` : '全站检索')),
-  description: '花卉全文检索占位；策展五种本地匹配，完整 PG/jieba 流程待后端。',
+  title: computed(() => (q.value ? `搜索 · ${q.value}` : '全站检索')),
+  description: '花卉全文检索，数据来自 OpenAPI search 接口。',
 })
 </script>

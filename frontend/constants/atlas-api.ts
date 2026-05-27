@@ -1,4 +1,5 @@
 import type { ArticleSummary } from '~/constants/browse-api'
+import type { AtlasFilterQuery } from '~/utils/atlasFilterQuery'
 
 export type PhenologySummary = {
   bloom_month_start: number | null
@@ -31,9 +32,7 @@ export type PaginatedAtlasArticles = {
 export type AtlasListQuery = {
   page: number
   page_size: number
-  bloom_season?: string[]
-  plant_habit?: string
-}
+} & AtlasFilterQuery
 
 export function queryParamList(value: unknown): string[] {
   if (typeof value === 'string' && value.trim()) {

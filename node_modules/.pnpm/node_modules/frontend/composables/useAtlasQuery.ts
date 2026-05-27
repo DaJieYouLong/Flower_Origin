@@ -1,6 +1,7 @@
 import { queryParamList } from '~/constants/atlas-api'
-import { queryParamStr, BLOOM_SEASON_OPTIONS, PLANT_HABIT_FILTER_OPTIONS, CATALOG_FIELD_MISSING } from '~/constants/curated-catalog'
+import { queryParamStr, BLOOM_SEASON_OPTIONS, PLANT_HABIT_FILTER_OPTIONS } from '~/constants/curated-catalog'
 import type { AtlasListQuery } from '~/types/api'
+import { appendAtlasFilterLocationQuery } from '~/utils/atlasFilterQuery'
 
 const DEFAULT_PAGE_SIZE = 20
 
@@ -52,10 +53,9 @@ export function useAtlasQuery() {
       query.page = String(merged.page)
     if (merged.page_size !== DEFAULT_PAGE_SIZE)
       query.page_size = String(merged.page_size)
-    if (merged.bloom_season?.length)
-      query.bloom_season = merged.bloom_season.length === 1 ? merged.bloom_season[0]! : [...merged.bloom_season]
     if (merged.plant_habit)
       query.plant_habit = merged.plant_habit
+    appendAtlasFilterLocationQuery(query, merged)
     return { path: '/atlas' as const, query }
   }
 

@@ -1,6 +1,6 @@
 # Flower_Origin
 
-设计文档位于 `docs/`。**从哪读起** → [`docs/文档索引-V1.md`](./docs/文档索引-V1.md)。**执行顺序** → [`docs/开发实施路线图-V1.md`](./docs/开发实施路线图-V1.md)。契约核对 → [`docs/全栈对齐-契约矩阵-V1.md`](./docs/全栈对齐-契约矩阵-V1.md)。当前可运行代码：
+设计文档位于 `docs/`。**从哪读起** → [`docs/文档索引-V1.md`](./docs/文档索引-V1.md)。**仓库里每个顶层文件夹干什么** → [`docs/仓库结构说明-V1.md`](./docs/仓库结构说明-V1.md)。**执行顺序** → [`docs/开发实施路线图-V1.md`](./docs/开发实施路线图-V1.md)。契约核对 → [`docs/全栈对齐-契约矩阵-V1.md`](./docs/全栈对齐-契约矩阵-V1.md)。当前可运行代码：
 
 - **`frontend/`** — Nuxt 3 + Tailwind + Vue 3
 - **`backend/`** — FastAPI + PostgreSQL（M0：health + 公共条目只读 API）

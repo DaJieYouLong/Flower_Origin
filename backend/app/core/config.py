@@ -45,6 +45,11 @@ class Settings(BaseSettings):
         default="http://127.0.0.1:8000/media",
         alias="STORAGE_PUBLIC_BASE_URL",
     )
+    purge_webhook_url: str = Field(default="", alias="PURGE_WEBHOOK_URL")
+    purge_webhook_secret: str = Field(default="", alias="PURGE_WEBHOOK_SECRET")
+    purge_force_in_dev: bool = Field(default=False, alias="PURGE_FORCE_IN_DEV")
+    cloudflare_zone_id: str = Field(default="", alias="CLOUDFLARE_ZONE_ID")
+    cloudflare_api_token: str = Field(default="", alias="CLOUDFLARE_API_TOKEN")
 
     @property
     def allowed_image_mimes(self) -> set[str]:
@@ -57,6 +62,10 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.lower() in {"production", "prod"}
+
+    @property
+    def is_staging(self) -> bool:
+        return self.environment.lower() in {"staging", "stage"}
 
     @property
     def cors_origins(self) -> list[str]:

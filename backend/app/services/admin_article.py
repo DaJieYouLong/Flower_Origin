@@ -25,6 +25,7 @@ from app.models.article_slug_redirect import ArticleSlugRedirect
 from app.schemas.care import CareSummary
 
 from app.schemas.sources import SourceItem
+from app.services import search_document as search_document_service
 
 
 
@@ -36,7 +37,11 @@ async def get_article_by_id(session: AsyncSession, article_id: UUID) -> Article 
 
         select(Article)
 
-        .options(selectinload(Article.tags), selectinload(Article.aliases))
+        .options(
+            selectinload(Article.tags),
+            selectinload(Article.aliases),
+            selectinload(Article.images),
+        )
 
         .where(Article.id == article_id)
 
@@ -239,7 +244,7 @@ async def create_article(
 
         await _sync_aliases(session, article, aliases)
 
-
+    await search_document_service.refresh_for_article(session, article)
 
     try:
 
@@ -363,7 +368,7 @@ async def update_article(
 
         await _sync_aliases(session, article, aliases)
 
-
+    await search_document_service.refresh_for_article(session, article)
 
     try:
 

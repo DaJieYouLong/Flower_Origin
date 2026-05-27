@@ -334,9 +334,11 @@ async function onPurge() {
       slug: form.slug,
       article_id: selectedId.value ?? undefined,
     })
-    purgeMessage.value = res.message === 'purge_not_configured'
-      ? '开发环境：purge 未接入托管/CDN，请求已记录到后端日志（501）。'
-      : `缓存刷新：${res.message}`
+    purgeMessage.value = res.status === 'not_implemented' || res.message === 'purge_not_configured'
+      ? '开发环境：purge 未配置（需 PURGE_WEBHOOK_SECRET + NITRO_PURGE_SECRET）。'
+      : res.status === 'ok'
+        ? `已请求刷新前台缓存：/p/${form.slug}`
+        : `缓存刷新失败：${res.message}`
   }
   catch (err) {
     errorMessage.value = getApiErrorMessage(err, '刷新缓存失败')

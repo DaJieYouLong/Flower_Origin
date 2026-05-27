@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import Settings
-from app.models.article import Article
+from app.models.article import Article, ArticleStatus
 from app.models.contribution import Contribution, ContributionState
 from app.models.user import User
 from app.schemas.atlas import MorphologySummary, PhenologySummary
@@ -22,6 +22,8 @@ from app.schemas.contribution import (
 )
 from app.schemas.sources import SourceItem
 from app.services import admin_article as admin_article_service
+from app.services import cache_purge as cache_purge_service
+from app.services import search_document as search_document_service
 from app.services import audit as audit_service
 from app.services import article as article_service
 
@@ -272,6 +274,7 @@ async def approve_contribution(
 
     before = article_to_editable_snapshot(contribution.article).model_dump(mode="json")
     await _apply_snapshot_to_article(session, contribution.article, contribution.payload, settings)
+    await search_document_service.refresh_for_article(session, contribution.article)
 
     contribution.state = ContributionState.approved
     contribution.reviewer_id = reviewer.id
@@ -294,6 +297,14 @@ async def approve_contribution(
 
     await session.commit()
     await session.refresh(contribution)
+
+    if contribution.article.status == ArticleStatus.published:
+        await cache_purge_service.maybe_purge_article(
+            settings=settings,
+            slug=contribution.article.slug,
+            article_id=contribution.article_id,
+        )
+
     return contribution
 
 

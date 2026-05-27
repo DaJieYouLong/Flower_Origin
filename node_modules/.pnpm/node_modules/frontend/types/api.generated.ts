@@ -279,6 +279,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search */
+        get: operations["search_api_v1_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/articles": {
         parameters: {
             query?: never;
@@ -447,7 +464,7 @@ export interface paths {
         put?: never;
         /**
          * 请求失效条目前台缓存（FR-ADM-05）
-         * @description 开发环境返回 501 并写日志；staging 起接入 Hosting/CDN purge。
+         * @description 开发环境默认 501；配置 PURGE_WEBHOOK_SECRET 后向 Nuxt 内部端点发送失效请求。
          */
         post: operations["purge_article_cache_api_v1_admin_cache_purge_article_post"];
         delete?: never;
@@ -1452,6 +1469,54 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** SearchResponse */
+        SearchResponse: {
+            /** Items */
+            items: components["schemas"]["SearchResultItem"][];
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+            /** Total */
+            total: number;
+            /** Total Pages */
+            total_pages: number;
+            /**
+             * Suggestions
+             * @description 空 query 或无结果时的引导文案（FR-SEARCH-04）
+             */
+            suggestions?: string[];
+        };
+        /** SearchResultItem */
+        SearchResultItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Title Zh */
+            title_zh: string;
+            /** Summary Zh */
+            summary_zh?: string | null;
+            /** Family Zh */
+            family_zh?: string | null;
+            /** Genus Zh */
+            genus_zh?: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Tags */
+            tags?: components["schemas"]["TagSummary"][];
+            /**
+             * Match Snippet
+             * @description 命中摘要片段（搜索页展示，FR-SEARCH-03）
+             */
+            match_snippet?: string | null;
+        };
         /**
          * SourceItem
          * @description 条目级来源数组元素（§3.6.4）。
@@ -2091,6 +2156,52 @@ export interface operations {
             };
         };
     };
+    search_api_v1_search_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                page?: number;
+                page_size?: number;
+                sort?: "relevance" | "updated_at";
+                tag?: string | null;
+                family?: string | null;
+                genus?: string | null;
+                bloom_season?: string[] | null;
+                plant_habit?: string | null;
+                bloom_month_start?: number | null;
+                bloom_month_end?: number | null;
+                leaf_phylotaxy?: string | null;
+                leaf_shape_simple?: string | null;
+                inflorescence_type?: string | null;
+                flower_symmetry?: string | null;
+                flower_colors?: string[] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_articles_api_v1_articles_get: {
         parameters: {
             query?: {
@@ -2548,6 +2659,15 @@ export interface operations {
             };
         };
         responses: {
+            /** @description purge webhook 已调用 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurgeArticleResponse"];
+                };
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -2557,14 +2677,19 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Successful Response */
+            /** @description purge 未配置（开发默认） */
             501: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": components["schemas"]["PurgeArticleResponse"];
+                content?: never;
+            };
+            /** @description purge webhook 调用失败 */
+            502: {
+                headers: {
+                    [name: string]: unknown;
                 };
+                content?: never;
             };
         };
     };

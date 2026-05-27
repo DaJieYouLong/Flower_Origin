@@ -17,8 +17,37 @@ from app.schemas.admin_article import (
 )
 from app.schemas.article import PaginatedResponse
 from app.services import admin_article as admin_article_service
+from app.services import cache_purge as cache_purge_service
 
 router = APIRouter(prefix="/admin/articles", tags=["admin-articles"])
+
+
+async def _purge_after_article_change(
+    *,
+    settings: Settings,
+    article,
+    old_slug: str | None = None,
+    was_published: bool = False,
+) -> None:
+    if article.status == ArticleStatus.published:
+        await cache_purge_service.maybe_purge_article(
+            settings=settings,
+            slug=article.slug,
+            article_id=article.id,
+        )
+    if was_published and old_slug and old_slug != article.slug:
+        await cache_purge_service.maybe_purge_article(
+            settings=settings,
+            slug=old_slug,
+            article_id=article.id,
+        )
+    elif was_published and article.status != ArticleStatus.published:
+        slug = old_slug or article.slug
+        await cache_purge_service.maybe_purge_article(
+            settings=settings,
+            slug=slug,
+            article_id=article.id,
+        )
 
 
 @router.get("", response_model=PaginatedResponse[ArticleAdminListItem])
@@ -73,6 +102,12 @@ async def create_article(
         sources=body.sources,
         aliases=body.aliases,
     )
+    if article.status == ArticleStatus.published:
+        await cache_purge_service.maybe_purge_article(
+            settings=settings,
+            slug=article.slug,
+            article_id=article.id,
+        )
     return ArticleAdminDetail.from_article(article)
 
 
@@ -87,6 +122,9 @@ async def update_article(
     article = await admin_article_service.get_article_by_id(db, article_id)
     if article is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="article_not_found")
+
+    old_slug = article.slug
+    was_published = article.status == ArticleStatus.published
 
     article = await admin_article_service.update_article(
         db,
@@ -104,6 +142,12 @@ async def update_article(
         sources=body.sources,
         aliases=body.aliases,
     )
+    await _purge_after_article_change(
+        settings=settings,
+        article=article,
+        old_slug=old_slug,
+        was_published=was_published,
+    )
     return ArticleAdminDetail.from_article(article)
 
 
@@ -111,9 +155,18 @@ async def update_article(
 async def delete_article(
     article_id: UUID,
     db: AsyncSession = Depends(get_db),
+    settings: Settings = Depends(get_settings),
     _admin: User = Depends(require_admin),
 ) -> None:
     article = await admin_article_service.get_article_by_id(db, article_id)
     if article is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="article_not_found")
+    old_slug = article.slug
+    was_published = article.status == ArticleStatus.published
     await admin_article_service.offline_article(db, article)
+    if was_published:
+        await cache_purge_service.maybe_purge_article(
+            settings=settings,
+            slug=old_slug,
+            article_id=article_id,
+        )

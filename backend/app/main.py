@@ -27,8 +27,8 @@ def create_app() -> FastAPI:
 
     app = FastAPI(
         title="Flower Origin API",
-        version="0.3.0",
-        description="花卉知识网站 REST API（M3：媒体 + UGC 起步）",
+        version="0.4.0",
+        description="花卉知识网站 REST API（M4：搜索起步）",
         lifespan=lifespan,
         openapi_url="/openapi.json",
         docs_url="/docs" if settings.is_development else None,

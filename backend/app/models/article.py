@@ -48,6 +48,7 @@ class Article(Base):
     morphology: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")
     care: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")
     sources: Mapped[list] = mapped_column(JSONB, nullable=False, server_default="[]")
+    search_document: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,

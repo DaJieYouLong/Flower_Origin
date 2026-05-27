@@ -1,5 +1,4 @@
 from sqlalchemy import Integer, and_, cast, exists, func, or_, select
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 from sqlalchemy.sql.elements import ColumnElement
@@ -20,11 +19,24 @@ def _normalize_multi(values: list[str] | None) -> list[str]:
     return out
 
 
+def _jsonb_is_nonempty_array(field: ColumnElement) -> ColumnElement[bool]:
+    """仅当 JSONB 字段为数组且非空时为真，避免对标量/null 调用 jsonb_array_length。"""
+    return and_(
+        func.jsonb_typeof(field) == "array",
+        func.jsonb_array_length(field) > 0,
+    )
+
+
+def _jsonb_array_contains(field: ColumnElement, value: str) -> ColumnElement[bool]:
+    return and_(
+        func.jsonb_typeof(field) == "array",
+        field.contains([value]),
+    )
+
+
 def _atlas_eligible_filter() -> ColumnElement[bool]:
     """条目共备图鉴维度数据（M2：无 article_images 时用 JSONB 录入判定）。"""
-    empty_array = cast("[]", JSONB)
-    season_tags = func.coalesce(Article.phenology["bloom_season_tags"], empty_array)
-    has_season_tags = func.jsonb_array_length(season_tags) > 0
+    has_season_tags = _jsonb_is_nonempty_array(Article.phenology["bloom_season_tags"])
     has_month_range = and_(
         Article.phenology["bloom_month_start"].astext.isnot(None),
         Article.phenology["bloom_month_end"].astext.isnot(None),
@@ -34,7 +46,7 @@ def _atlas_eligible_filter() -> ColumnElement[bool]:
     return or_(has_season_tags, has_month_range, has_habit, has_images)
 
 
-def _build_atlas_filters(
+def build_phenology_morphology_filters(
     *,
     bloom_season: list[str] | None,
     plant_habit: str | None,
@@ -46,15 +58,12 @@ def _build_atlas_filters(
     flower_symmetry: str | None,
     flower_colors: list[str] | None,
 ) -> list[ColumnElement[bool]]:
-    filters: list[ColumnElement[bool]] = [
-        Article.status == ArticleStatus.published,
-        _atlas_eligible_filter(),
-    ]
+    filters: list[ColumnElement[bool]] = []
 
     seasons = _normalize_multi(bloom_season)
     if seasons:
         filters.append(
-            or_(*[Article.phenology["bloom_season_tags"].contains([season]) for season in seasons])
+            or_(*[_jsonb_array_contains(Article.phenology["bloom_season_tags"], season) for season in seasons])
         )
 
     if plant_habit:
@@ -81,10 +90,39 @@ def _build_atlas_filters(
     colors = _normalize_multi(flower_colors)
     if colors:
         filters.append(
-            or_(*[Article.morphology["flower_colors"].contains([color]) for color in colors])
+            or_(*[_jsonb_array_contains(Article.morphology["flower_colors"], color) for color in colors])
         )
 
     return filters
+
+
+def _build_atlas_filters(
+    *,
+    bloom_season: list[str] | None,
+    plant_habit: str | None,
+    bloom_month_start: int | None,
+    bloom_month_end: int | None,
+    leaf_phylotaxy: str | None,
+    leaf_shape_simple: str | None,
+    inflorescence_type: str | None,
+    flower_symmetry: str | None,
+    flower_colors: list[str] | None,
+) -> list[ColumnElement[bool]]:
+    return [
+        Article.status == ArticleStatus.published,
+        _atlas_eligible_filter(),
+        *build_phenology_morphology_filters(
+            bloom_season=bloom_season,
+            plant_habit=plant_habit,
+            bloom_month_start=bloom_month_start,
+            bloom_month_end=bloom_month_end,
+            leaf_phylotaxy=leaf_phylotaxy,
+            leaf_shape_simple=leaf_shape_simple,
+            inflorescence_type=inflorescence_type,
+            flower_symmetry=flower_symmetry,
+            flower_colors=flower_colors,
+        ),
+    ]
 
 
 async def list_atlas_articles(
