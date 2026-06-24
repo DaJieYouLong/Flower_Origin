@@ -1,7 +1,7 @@
 # 前端开发贡献指南（Flower_Origin）
 
 | 适用范围 | **`frontend/`** Nuxt 3 应用 |
-| 关联文档 | [文档索引](./docs/文档索引-V1.md)；[开发实施路线图](./docs/开发实施路线图-V1.md)；[前端路由](./docs/前端-路由与页面功能.md)；[前端实施要点](./docs/前端-技术实施要点.md) |
+| 关联文档 | [文档索引](./docs/文档索引-V1.md)；[开发实施路线图](./docs/fullstack/开发实施路线图-V1.md)；[前端路由](./docs/frontend/前端-路由与页面功能.md)；[前端实施要点](./docs/frontend/前端-技术实施要点.md) |
 
 ---
 
@@ -32,7 +32,11 @@ NUXT_PUBLIC_API_BASE=http://127.0.0.1:8000
 NUXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-生产/staging 见 [部署与运维 §2](./docs/部署与运维-V1.md)。
+生产/staging 见 [部署与运维 §2](./docs/ops/部署与运维-V1.md)。
+
+### 2.2 启动慢 / dev 在干什么？
+
+见 [本地开发-启动流程与性能](./docs/project/本地开发-启动流程与性能-V1.md)（三进程关系、Nuxt 冷启动、后端 **uv / `.venv` 二选一**、可选加速）。
 
 ---
 
@@ -40,14 +44,14 @@ NUXT_PUBLIC_SITE_URL=http://localhost:3000
 
 | 路径 | 职责 |
 |------|------|
-| `pages/` | 路由页面（见 [前端路由 §1.7](./docs/前端-路由与页面功能.md)） |
+| `pages/` | 路由页面（见 [前端路由 §1.7](./docs/frontend/前端-路由与页面功能.md)） |
 | `components/` | 领域 + UI 组件 |
 | `composables/useApiFetch.ts` | API 请求（`credentials: 'include'`） |
 | `constants/` | 策展 mock（**M2 后逐步替换为 API**） |
 | `middleware/` | `auth.ts`、`admin.ts` |
 | `types/` | DTO；M2 起 **`api.generated.ts`** |
 
-细节：[前端-技术实施要点 §3](./docs/前端-技术实施要点.md)。
+细节：[前端-技术实施要点 §3](./docs/frontend/前端-技术实施要点.md)。
 
 ---
 
@@ -73,7 +77,7 @@ NUXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ### 4.3 Query 守恒
 
-修改筛选 chips 时 **必须** 对照 [全栈对齐 §4](./docs/全栈对齐-契约矩阵-V1.md)：
+修改筛选 chips 时 **必须** 对照 [全栈对齐 §4](./docs/fullstack/全栈对齐-契约矩阵-V1.md)：
 
 - Atlas：**`bloom_season`**、**`plant_habit`**（非 `season`/`habit`）
 - Browse：**`tag`** = `tags.slug`
@@ -94,7 +98,7 @@ pnpm typecheck        # vue-tsc，若已配置
 
 ## 6. 样式与 UI
 
-- **Tailwind** + [UI-基调与技术选型](./docs/UI-基调与技术选型.md) 语义色
+- **Tailwind** + [UI-基调与技术选型](./docs/frontend/UI-基调与技术选型.md) 语义色
 - **禁止** 在业务组件硬编码 `#hex`（token 除外）
 - Admin：**Naive UI**（与主站视觉可略简）
 
@@ -122,7 +126,7 @@ pnpm typecheck        # vue-tsc，若已配置
 | Browse / Atlas 列表 | `constants/curated-catalog.ts` |
 | 条目详情部分 Tab | `p/[slug].vue` 内 mock |
 
-消除计划：[开发实施路线图 §5.3](./docs/开发实施路线图-V1.md)。
+消除计划：[开发实施路线图 §5.3](./docs/fullstack/开发实施路线图-V1.md)。
 
 ---
 
@@ -131,8 +135,8 @@ pnpm typecheck        # vue-tsc，若已配置
 | 文档 | 何时读 |
 |------|--------|
 | [文档索引-V1](./docs/文档索引-V1.md) | 入门 |
-| [全栈对齐-契约矩阵-V1](./docs/全栈对齐-契约矩阵-V1.md) | 改 API 字段 / query |
-| [前端-路由与页面功能](./docs/前端-路由与页面功能.md) | 新页面 / Tab |
+| [全栈对齐-契约矩阵-V1](./docs/fullstack/全栈对齐-契约矩阵-V1.md) | 改 API 字段 / query |
+| [前端-路由与页面功能](./docs/frontend/前端-路由与页面功能.md) | 新页面 / Tab |
 | [开发日志](./开发日志.md) | 当前进度 |
 
 ---

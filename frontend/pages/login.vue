@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto mt-14 max-w-md space-y-6">
+  <div class="space-y-6">
     <h1 class="text-3xl font-semibold text-ink">登录</h1>
     <p v-if="sessionReason" class="rounded-lg bg-accent-warm/15 px-3 py-2 text-sm text-ink">
       登录会话已失效，请重新登录。
@@ -36,12 +36,15 @@
       </div>
       <button
         type="submit"
-        class="rounded-xl bg-primary py-3 font-semibold text-[rgb(40_45_38)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        class="ui-btn-primary w-full"
         :disabled="submitting"
       >
         {{ submitting ? '登录中…' : '登录' }}
       </button>
       <div class="flex flex-col gap-2 text-center text-sm text-ink-muted">
+        <NuxtLink class="underline decoration-dotted underline-offset-4 hover:text-primary" to="/forgot-password">
+          忘记密码？
+        </NuxtLink>
         <NuxtLink class="underline decoration-dotted underline-offset-4 hover:text-primary" to="/register">
           尚无帐户？注册
         </NuxtLink>
@@ -56,7 +59,7 @@
 <script setup lang="ts">
 import { getApiErrorMessage } from '~/utils/api-error'
 
-definePageMeta({ middleware: 'guest', layout: 'default' })
+definePageMeta({ middleware: 'guest', layout: 'auth' })
 
 const route = useRoute()
 const { login, redirectAfterAuth } = useAuth()

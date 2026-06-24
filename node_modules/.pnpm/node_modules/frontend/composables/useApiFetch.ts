@@ -1,5 +1,5 @@
 /**
- * docs/前端-技术实施要点.md §4 — 基于 $fetch、`credentials: 'include'`、统一 baseURL。
+ * docs/frontend/前端-技术实施要点.md §4 — 基于 $fetch、`credentials: 'include'`、统一 baseURL。
  */
 export function useApiFetch() {
   const config = useRuntimeConfig()
@@ -16,16 +16,24 @@ export function useApiFetch() {
 
       const incoming = options.headers ?? {}
       const headers = incoming instanceof Headers ? incoming : new Headers(incoming as HeadersInit)
+      if (options.body instanceof FormData) {
+        headers.delete('Content-Type')
+        options.headers = headers
+        return
+      }
       if (!headers.has('Content-Type')) {
         headers.set('Content-Type', 'application/json')
       }
       options.headers = headers
     },
-    onResponseError({ response }) {
-      if (response.status === 401 && import.meta.client) {
-        const { handleSessionExpired } = useAuth()
-        handleSessionExpired()
-      }
+    onResponseError({ response, request }) {
+      if (response.status !== 401 || !import.meta.client)
+        return
+      const url = typeof request === 'string' ? request : request.url
+      if (url.includes('/api/v1/me'))
+        return
+      const { handleSessionExpired } = useAuth()
+      handleSessionExpired()
     },
   })
 }

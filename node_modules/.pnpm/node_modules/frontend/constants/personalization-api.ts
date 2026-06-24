@@ -1,5 +1,8 @@
 import type { ArticleSummary } from '~/constants/browse-api'
 
+/** 与 backend NoteUpsertRequest.max_length 一致 */
+export const NOTE_CONTENT_MAX_CHARS = 10_000
+
 export type FavoriteItem = {
   favorited_at: string
   article: ArticleSummary

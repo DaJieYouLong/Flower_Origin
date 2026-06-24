@@ -1,5 +1,5 @@
 /**
- * docs/前端-技术实施要点.md §9 — 最小封装；`title/description` 支持 Ref/Getter/string。
+ * docs/frontend/前端-技术实施要点.md §9 — 最小封装；`title/description` 支持 Ref/Getter/string。
  */
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 

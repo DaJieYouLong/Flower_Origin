@@ -73,7 +73,7 @@
           <label class="text-xs font-semibold text-ink" for="reject-note">驳回理由（用户可见）</label>
           <textarea
             id="reject-note"
-            v-model.trim="rejectNote"
+            v-model="rejectNote"
             required
             rows="3"
             maxlength="2000"
@@ -82,7 +82,7 @@
           <button
             type="submit"
             class="rounded-lg bg-danger px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-            :disabled="actionBusy || !rejectNote"
+            :disabled="actionBusy || !rejectNoteTrimmed"
           >
             确认驳回
           </button>
@@ -110,7 +110,18 @@ const listPending = ref(true)
 const actionBusy = ref(false)
 const showReject = ref(false)
 const rejectNote = ref('')
+const rejectNoteTrimmed = computed(() => rejectNote.value.trim())
 const errorMessage = ref('')
+
+function formatApiError(err: unknown, fallback: string) {
+  const data = (err as { data?: { detail?: string | { msg?: string }[] } })?.data
+  const detail = data?.detail
+  if (typeof detail === 'string' && detail.length)
+    return detail
+  if (Array.isArray(detail) && detail[0]?.msg)
+    return detail[0].msg
+  return fallback
+}
 
 const currentJson = computed(() =>
   detail.value ? JSON.stringify(detail.value.current, null, 2) : '',
@@ -140,7 +151,14 @@ async function selectItem(id: string) {
   selectedId.value = id
   showReject.value = false
   rejectNote.value = ''
-  detail.value = await getContribution(id)
+  errorMessage.value = ''
+  try {
+    detail.value = await getContribution(id)
+  }
+  catch (err: unknown) {
+    detail.value = null
+    errorMessage.value = formatApiError(err, '加载投稿详情失败。')
+  }
 }
 
 async function onApprove() {
@@ -154,8 +172,8 @@ async function onApprove() {
     detail.value = null
     await loadQueue()
   }
-  catch {
-    errorMessage.value = '通过操作失败。'
+  catch (err: unknown) {
+    errorMessage.value = formatApiError(err, '通过操作失败。')
   }
   finally {
     actionBusy.value = false
@@ -163,19 +181,21 @@ async function onApprove() {
 }
 
 async function onReject() {
-  if (!selectedId.value || !rejectNote.value || actionBusy.value)
+  const note = rejectNoteTrimmed.value
+  if (!selectedId.value || !note || actionBusy.value)
     return
   actionBusy.value = true
   errorMessage.value = ''
   try {
-    await rejectContribution(selectedId.value, rejectNote.value)
+    await rejectContribution(selectedId.value, note)
     selectedId.value = null
     detail.value = null
     showReject.value = false
+    rejectNote.value = ''
     await loadQueue()
   }
-  catch {
-    errorMessage.value = '驳回操作失败。'
+  catch (err: unknown) {
+    errorMessage.value = formatApiError(err, '驳回操作失败。')
   }
   finally {
     actionBusy.value = false

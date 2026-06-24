@@ -16,6 +16,8 @@ export type ArticleAdminDetail = {
   status: 'draft' | 'pending_review' | 'published' | 'rejected'
   body_zh: string | null
   summary_zh: string | null
+  class_zh: string | null
+  order_zh: string | null
   family_zh: string | null
   genus_zh: string | null
   scientific_name: string | null
@@ -49,11 +51,15 @@ export type ArticleDetail = {
   slug: string
   title_zh: string
   summary_zh: string | null
+  class_zh: string | null
+  order_zh: string | null
   family_zh: string | null
   genus_zh: string | null
   scientific_name: string | null
   body_zh: string | null
   care: ArticleCare
+  phenology?: import('~/constants/atlas-api').PhenologySummary
+  morphology?: import('~/constants/atlas-api').MorphologySummary
   sources: ArticleSource[]
   aliases: string[]
   tags: TagSummary[]

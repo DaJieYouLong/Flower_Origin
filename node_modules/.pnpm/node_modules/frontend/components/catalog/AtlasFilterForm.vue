@@ -1,98 +1,141 @@
 <template>
-  <div class="space-y-8">
+  <div class="space-y-5">
     <div>
-      <h3 class="text-sm font-semibold text-ink">
-        花期季节标签
+      <h3 class="catalog-section-label">
+        生活型
       </h3>
-      <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-        对应 API query <code class="rounded bg-primary-muted/25 px-1">bloom_season</code>（多选 OR）；主花期月份区间在卡片中展示。
-      </p>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <NuxtLink
-          :to="buildAtlasLocation({ page: 1, bloom_season: undefined })"
-          replace
-          class="filter-chip"
-          :class="!activeSeason ? 'filter-chip-on' : 'filter-chip-off'"
-        >
-          全部季节
-        </NuxtLink>
-        <NuxtLink
-          v-for="s in BLOOM_SEASON_OPTIONS"
-          :key="s"
-          :to="buildAtlasLocation({ page: 1, bloom_season: [s] })"
-          replace
-          class="filter-chip"
-          :class="activeSeason === s ? 'filter-chip-on' : 'filter-chip-off'"
-        >
-          {{ s }}
-        </NuxtLink>
-      </div>
-    </div>
-
-    <div>
-      <h3 class="text-sm font-semibold text-ink">
-        生活型（单选）
-      </h3>
-      <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-        对应 API query <code class="rounded bg-primary-muted/25 px-1">plant_habit</code>；与花期标签组合为 AND。
-      </p>
-      <div class="mt-4 flex flex-wrap gap-2">
+      <div class="mt-2 flex flex-wrap gap-2">
         <NuxtLink
           :to="buildAtlasLocation({ page: 1, plant_habit: undefined })"
           replace
-          class="filter-chip"
-          :class="!activeHabit ? 'filter-chip-on' : 'filter-chip-off'"
+          :class="!activeHabit ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
         >
-          全部生活型
+          全部
         </NuxtLink>
         <NuxtLink
-          v-for="h in PLANT_HABIT_FILTER_OPTIONS"
-          :key="h"
-          :to="buildAtlasLocation({ page: 1, plant_habit: h })"
+          v-for="habit in plantHabitOptions"
+          :key="habit"
+          :to="buildAtlasLocation({ page: 1, plant_habit: habit })"
           replace
-          class="filter-chip"
-          :class="activeHabit === h ? 'filter-chip-on' : 'filter-chip-off'"
+          :class="activeHabit === habit ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
         >
-          {{ h }}
+          {{ habit }}
         </NuxtLink>
       </div>
     </div>
 
-    <div class="rounded-lg border border-dashed border-edge bg-surface-base/80 p-3 text-xs leading-relaxed text-ink-muted">
-      筛选变更使用 <code class="rounded bg-white/70 px-1">replace</code>，避免历史栈堆积（《前端路由》§2.3）。
+    <div>
+      <h3 class="catalog-section-label">
+        叶质
+      </h3>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <NuxtLink
+          :to="buildAtlasLocation({ page: 1, leaf_texture: undefined })"
+          replace
+          :class="!activeLeafTexture ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
+        >
+          全部
+        </NuxtLink>
+        <NuxtLink
+          v-for="texture in leafTextureOptions"
+          :key="texture"
+          :to="buildAtlasLocation({ page: 1, leaf_texture: texture })"
+          replace
+          :class="activeLeafTexture === texture ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
+        >
+          {{ texture }}
+        </NuxtLink>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="catalog-section-label">
+        落叶性
+      </h3>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <NuxtLink
+          :to="buildAtlasLocation({ page: 1, leaf_persistence: undefined })"
+          replace
+          :class="!activeLeafPersistence ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
+        >
+          全部
+        </NuxtLink>
+        <NuxtLink
+          v-for="persistence in leafPersistenceOptions"
+          :key="persistence"
+          :to="buildAtlasLocation({ page: 1, leaf_persistence: persistence })"
+          replace
+          :class="activeLeafPersistence === persistence ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
+        >
+          {{ persistence }}
+        </NuxtLink>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="catalog-section-label">
+        观赏类型
+      </h3>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <NuxtLink
+          v-for="role in displayRoleOptions"
+          :key="role"
+          :to="toggleDisplayRole(role)"
+          replace
+          :class="activeDisplayRoles.includes(role) ? 'ui-chip-on ui-chip-sm' : 'ui-chip-off ui-chip-sm'"
+        >
+          {{ role }}
+        </NuxtLink>
+      </div>
     </div>
 
     <NuxtLink
-      :to="buildAtlasLocation({ page: 1, bloom_season: undefined, plant_habit: undefined })"
+      :to="buildAtlasLocation({
+        page: 1,
+        plant_habit: undefined,
+        leaf_texture: undefined,
+        leaf_persistence: undefined,
+        display_roles: undefined,
+        leaf_phylotaxy: undefined,
+        leaf_shape_simple: undefined,
+        inflorescence_type: undefined,
+        flower_symmetry: undefined,
+        flower_colors: undefined,
+      })"
       replace
-      class="flex w-full min-h-11 items-center justify-center rounded-xl border border-edge bg-surface-base text-sm font-medium text-ink transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      class="ui-btn-ghost ui-btn-sm w-full"
     >
-      重置筛选
+      清除筛选
     </NuxtLink>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-  BLOOM_SEASON_OPTIONS,
-  PLANT_HABIT_FILTER_OPTIONS,
-} from '~/constants/curated-catalog'
-
-const { bloomSeason, plantHabit, buildAtlasLocation } = useAtlasQuery()
-
-const activeSeason = computed(() => bloomSeason.value[0])
+const {
+  plantHabit,
+  leafTexture,
+  leafPersistence,
+  atlasFilters,
+  buildAtlasLocation,
+  displayRoleOptions,
+  leafTextureOptions,
+  leafPersistenceOptions,
+  plantHabitOptions,
+} = useAtlasQuery()
 
 const activeHabit = computed(() => plantHabit.value)
-</script>
+const activeLeafTexture = computed(() => leafTexture.value)
+const activeLeafPersistence = computed(() => leafPersistence.value)
+const activeDisplayRoles = computed(() => atlasFilters.value.display_roles ?? [])
 
-<style scoped>
-.filter-chip {
-  @apply inline-flex min-h-[40px] items-center rounded-full px-3.5 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+function toggleDisplayRole(role: string) {
+  const current = activeDisplayRoles.value
+  const next = current.includes(role)
+    ? current.filter(r => r !== role)
+    : [...current, role]
+  return buildAtlasLocation({
+    page: 1,
+    display_roles: next.length ? next : undefined,
+  })
 }
-.filter-chip-on {
-  @apply bg-primary text-[rgb(40_45_38)] shadow-sm ring-2 ring-primary/35;
-}
-.filter-chip-off {
-  @apply bg-surface-base text-ink-muted ring-1 ring-edge hover:text-primary hover:ring-primary/30;
-}
-</style>
+</script>

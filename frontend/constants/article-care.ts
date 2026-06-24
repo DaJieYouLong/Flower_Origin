@@ -7,4 +7,8 @@ export type ArticleCare = {
   temperature_note?: string | null
   fertilizer_note?: string | null
   toxicity_note?: string | null
+  propagation_note?: string | null
+  distribution_note?: string | null
+  ventilation_note?: string | null
+  pest_disease_note?: string | null
 }

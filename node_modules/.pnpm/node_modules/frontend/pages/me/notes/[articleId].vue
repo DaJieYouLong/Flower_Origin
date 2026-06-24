@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8">
+  <div class="catalog-page mx-auto max-w-2xl space-y-6">
     <header class="space-y-3">
       <NuxtLink
         to="/me/notes"
@@ -21,56 +21,69 @@
     <div
       v-if="loadPending"
       class="rounded-xl border border-edge bg-surface-elevated py-14 text-center text-sm text-ink-muted"
+      role="status"
     >
       正在加载…
     </div>
 
-    <div
+    <CatalogEmptyState
       v-else-if="loadError"
-      class="rounded-xl border border-dashed border-edge bg-surface-elevated px-4 py-8 text-center text-sm text-ink-muted"
+      title="无法加载笔记"
+      description="条目可能未发布或不存在。"
     >
-      无法加载笔记（条目可能未发布或不存在）。
-      <NuxtLink class="mt-3 inline-block font-medium text-primary hover:underline" to="/me/notes">
-        返回列表
-      </NuxtLink>
-    </div>
+      <template #actions>
+        <NuxtLink class="ui-btn-secondary ui-btn-sm" to="/me/notes">
+          返回列表
+        </NuxtLink>
+      </template>
+    </CatalogEmptyState>
 
     <form
       v-else
-      class="space-y-4 rounded-xl border border-edge bg-surface-elevated p-6"
+      class="catalog-filter-panel space-y-4"
       @submit.prevent="onSave"
     >
       <label class="block space-y-2">
-        <span class="text-sm font-medium text-ink">笔记内容</span>
+        <span class="catalog-section-label">笔记内容</span>
         <textarea
           v-model="draft"
-          rows="12"
-          maxlength="10000"
+          rows="14"
+          :maxlength="NOTE_CONTENT_MAX_CHARS"
           class="w-full rounded-lg border border-edge bg-surface-base px-4 py-3 text-sm leading-relaxed text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           placeholder="记录养护观察、花期记录或个人备忘…"
         />
       </label>
       <p class="text-xs text-ink-muted">
-        {{ draft.length }} / 10000 字
+        {{ draft.length }} / {{ NOTE_CONTENT_MAX_CHARS }} 字
         <template v-if="noteMeta">
-          · 创建于 {{ formatDate(noteMeta.created_at) }}
+          · 更新于 {{ formatDate(noteMeta.updated_at) }}
         </template>
       </p>
-      <p v-if="saveError" class="text-sm text-red-700">
+      <p v-if="saveError" class="text-sm text-danger" role="alert">
         保存失败，请稍后重试。
       </p>
-      <div class="flex flex-wrap gap-3">
+      <p v-if="saveSuccess" class="text-sm text-primary" role="status">
+        已保存。
+      </p>
+      <div class="flex flex-wrap gap-3 border-t border-edge/80 pt-4">
         <button
           type="submit"
-          class="inline-flex min-h-[44px] items-center rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90 disabled:opacity-60"
+          class="ui-btn-primary min-h-11"
           :disabled="saving"
         >
           {{ saving ? '保存中…' : '保存' }}
         </button>
+        <NuxtLink
+          v-if="articleSlug"
+          class="ui-btn-secondary min-h-11"
+          :to="`/p/${articleSlug}`"
+        >
+          查看条目
+        </NuxtLink>
         <button
           v-if="noteMeta"
           type="button"
-          class="inline-flex min-h-[44px] items-center rounded-lg px-5 py-2 text-sm font-medium text-ink ring-1 ring-edge hover:text-primary disabled:opacity-60"
+          class="ui-btn-ghost min-h-11"
           :disabled="deleting"
           @click="onDelete"
         >
@@ -78,11 +91,21 @@
         </button>
       </div>
     </form>
+
+    <UiConfirmDialog
+      v-model:open="deleteConfirmOpen"
+      title="删除笔记"
+      :description="deleteConfirmDescription"
+      confirm-label="删除"
+      variant="danger"
+      :busy="deleting"
+      @confirm="confirmDelete"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { NotePublic } from '~/constants/personalization-api'
+import { NOTE_CONTENT_MAX_CHARS, type NotePublic } from '~/constants/personalization-api'
 
 definePageMeta({ layout: 'me', middleware: 'auth' })
 
@@ -106,15 +129,25 @@ const draft = ref('')
 const noteMeta = ref<NotePublic | null>(null)
 const saving = ref(false)
 const deleting = ref(false)
+const deleteConfirmOpen = ref(false)
 const saveError = ref(false)
+const saveSuccess = ref(false)
 
 const articleSlug = computed(() => slugFromQuery.value || linkedArticle.value?.slug || null)
 const articleTitle = computed(() => linkedArticle.value?.title_zh || null)
+
+const deleteConfirmDescription = computed(() => {
+  const title = articleTitle.value?.trim()
+  return title
+    ? `确定删除「${title}」的私人笔记？此操作不可恢复。`
+    : '确定删除这条私人笔记？此操作不可恢复。'
+})
 
 const { pending: loadPending, error: loadError } = await useAsyncData(
   () => `me-note-edit:${articleId.value}`,
   async () => {
     saveError.value = false
+    saveSuccess.value = false
     noteMeta.value = null
     draft.value = ''
 
@@ -143,10 +176,11 @@ async function onSave() {
     return
   saving.value = true
   saveError.value = false
+  saveSuccess.value = false
   try {
     const saved = await saveNoteByArticle(articleId.value, draft.value)
     noteMeta.value = saved
-    await navigateTo('/me/notes')
+    saveSuccess.value = true
   }
   catch {
     saveError.value = true
@@ -156,14 +190,19 @@ async function onSave() {
   }
 }
 
-async function onDelete() {
+function onDelete() {
   if (!articleId.value || !noteMeta.value || deleting.value)
     return
-  if (!import.meta.client || !window.confirm('确定删除这条笔记？'))
+  deleteConfirmOpen.value = true
+}
+
+async function confirmDelete() {
+  if (!articleId.value || !noteMeta.value || deleting.value)
     return
   deleting.value = true
   try {
     await deleteNoteByArticle(articleId.value)
+    deleteConfirmOpen.value = false
     await navigateTo('/me/notes')
   }
   finally {

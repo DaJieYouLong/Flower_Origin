@@ -5,7 +5,6 @@
         我的收藏
       </h1>
       <p class="text-sm leading-relaxed text-ink-muted">
-        来自 <code class="rounded bg-primary-muted/30 px-1.5 py-0.5 text-xs">GET /api/v1/me/favorites</code>，
         仅展示仍已发布的条目。
       </p>
     </header>

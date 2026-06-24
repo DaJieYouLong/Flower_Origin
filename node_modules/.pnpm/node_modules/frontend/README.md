@@ -2,7 +2,7 @@
 
 **改代码前请先查 `docs/`**（路由、UI、实施要点与 SRS），尤其在需求不完全明确时——详见仓库 `.cursor/rules/frontend-consult-docs.mdc`。
 
-该目录对齐 `docs/前端-技术实施要点.md` 与各关联文档的工程骨架。
+该目录对齐 `docs/frontend/前端-技术实施要点.md` 与各关联文档的工程骨架。
 
 ### 环境
 

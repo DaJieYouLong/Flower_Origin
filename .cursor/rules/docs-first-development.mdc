@@ -11,24 +11,24 @@ alwaysApply: true
 
 ## 后端（`backend/`）
 
-1. [`docs/开发实施路线图-V1.md`](docs/开发实施路线图-V1.md) — 当前里程碑范围  
-2. [`docs/数据模型-概要.md`](docs/数据模型-概要.md) — 表、迁移、JSONB  
-3. [`docs/后端-API接口设计-V1.md`](docs/后端-API接口设计-V1.md) + [`docs/全栈对齐-契约矩阵-V1.md`](docs/全栈对齐-契约矩阵-V1.md)  
-4. [`docs/后端-技术设计说明-V1.md`](docs/后端-技术设计说明-V1.md) — 事务、安全、服务层  
-5. [`docs/待定项收口-V1.md`](docs/待定项收口-V1.md) — 限额、筛选语义等默认值  
+1. [`docs/fullstack/开发实施路线图-V1.md`](docs/fullstack/开发实施路线图-V1.md) — 当前里程碑范围  
+2. [`docs/backend/数据模型-概要.md`](docs/backend/数据模型-概要.md) — 表、迁移、JSONB  
+3. [`docs/backend/后端-API接口设计-V1.md`](docs/backend/后端-API接口设计-V1.md) + [`docs/fullstack/全栈对齐-契约矩阵-V1.md`](docs/fullstack/全栈对齐-契约矩阵-V1.md)  
+4. [`docs/backend/后端-技术设计说明-V1.md`](docs/backend/后端-技术设计说明-V1.md) — 事务、安全、服务层  
+5. [`docs/fullstack/待定项收口-V1.md`](docs/fullstack/待定项收口-V1.md) — 限额、筛选语义等默认值  
 
 改 API 后：`python scripts/export_openapi.py`，并提醒前端 `pnpm openapi:types`。
 
 ## 前端（`frontend/`）
 
-1. [`docs/前端-路由与页面功能.md`](docs/前端-路由与页面功能.md) — URL、Tab、query  
-2. [`docs/全栈对齐-契约矩阵-V1.md`](docs/全栈对齐-契约矩阵-V1.md) §4～§5 — DTO ↔ 页面  
-3. [`docs/前端-技术实施要点.md`](docs/前端-技术实施要点.md) — Nuxt、apiFetch、SSR  
-4. [`docs/UI-基调与技术选型.md`](docs/UI-基调与技术选型.md) — 视觉与 a11y  
-5. [`docs/后端-API接口设计-V1.md`](docs/后端-API接口设计-V1.md) + OpenAPI / `types/api.generated.ts`  
+1. [`docs/frontend/前端-路由与页面功能.md`](docs/frontend/前端-路由与页面功能.md) — URL、Tab、query  
+2. [`docs/fullstack/全栈对齐-契约矩阵-V1.md`](docs/fullstack/全栈对齐-契约矩阵-V1.md) §4～§5 — DTO ↔ 页面  
+3. [`docs/frontend/前端-技术实施要点.md`](docs/frontend/前端-技术实施要点.md) — Nuxt、apiFetch、SSR  
+4. [`docs/frontend/UI-基调与技术选型.md`](docs/frontend/UI-基调与技术选型.md) — 视觉与 a11y  
+5. [`docs/backend/后端-API接口设计-V1.md`](docs/backend/后端-API接口设计-V1.md) + OpenAPI / `types/api.generated.ts`  
 
 ## 工作方式
 
 - 需求或接口不明确时：**先读文档、再搜索代码**，不要先改再补文档。  
-- 跨端改动：同步核对 [`全栈对齐-契约矩阵`](docs/全栈对齐-契约矩阵-V1.md) 与 [`开发日志.md`](开发日志.md)。  
+- 跨端改动：同步核对 [`全栈对齐-契约矩阵`](docs/fullstack/全栈对齐-契约矩阵-V1.md) 与 [`开发日志.md`](开发日志.md)。  
 - 仅运行/环境问题：优先 [`CONTRIBUTING_BACKEND.md`](CONTRIBUTING_BACKEND.md) / [`CONTRIBUTING_FRONTEND.md`](CONTRIBUTING_FRONTEND.md)。

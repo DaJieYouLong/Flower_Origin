@@ -1,6 +1,6 @@
 import { normalizeRedirect } from '~/utils/safe-redirect'
 
-/** docs/前端-技术实施要点.md §5.2 — 管理员路由 */
+/** docs/frontend/前端-技术实施要点.md §5.2 — 管理员路由 */
 export default defineNuxtRouteMiddleware(async () => {
   const { ensureAuth } = useAuth()
   await ensureAuth()

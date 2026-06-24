@@ -14,9 +14,16 @@ export function useAuth() {
 
   async function fetchMe(): Promise<UserPublic | null> {
     try {
-      const me = await api<UserPublic>('/api/v1/me')
-      user.value = me
-      return me
+      const response = await api.raw<UserPublic>('/api/v1/me')
+      if (response.status === 401) {
+        user.value = null
+        return null
+      }
+      if (!response.ok) {
+        throw new Error(`fetch_me_failed:${response.status}`)
+      }
+      user.value = response._data
+      return response._data
     }
     catch (err) {
       const status = (err as FetchError<ApiErrorBody>)?.statusCode ?? (err as FetchError)?.status
@@ -84,6 +91,36 @@ export function useAuth() {
     await fetchMe()
   }
 
+  async function requestPasswordReset(email: string): Promise<void> {
+    await api('/api/v1/auth/forgot-password', {
+      method: 'POST',
+      body: { email },
+    })
+  }
+
+  async function resetPassword(token: string, newPassword: string): Promise<void> {
+    await api('/api/v1/auth/reset-password', {
+      method: 'POST',
+      body: { token, new_password: newPassword },
+    })
+  }
+
+  async function changePassword(oldPassword: string, newPassword: string): Promise<void> {
+    await api('/api/v1/me/password', {
+      method: 'POST',
+      body: { old_password: oldPassword, new_password: newPassword },
+    })
+    await fetchMe()
+  }
+
+  async function deleteAccount(password: string): Promise<void> {
+    await api('/api/v1/me', {
+      method: 'DELETE',
+      body: { password, confirm: true },
+    })
+    user.value = null
+  }
+
   function handleSessionExpired(): void {
     user.value = null
     if (!import.meta.client) return
@@ -108,6 +145,10 @@ export function useAuth() {
     register,
     logout,
     verifyEmail,
+    requestPasswordReset,
+    resetPassword,
+    changePassword,
+    deleteAccount,
     handleSessionExpired,
     redirectAfterAuth,
   }

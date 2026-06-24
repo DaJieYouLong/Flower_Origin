@@ -24,7 +24,7 @@ export async function fetchPublishedArticleUrls(apiBase: string, siteUrl: string
 
   let page = 1
   while (page <= 100) {
-    const data = await $fetch<PaginatedArticles>(`${base}/api/v1/articles`, {
+    const data = await $fetch<PaginatedArticles>(`${base}/api/v1/browse/articles`, {
       query: { page, page_size: 100 },
     })
     for (const item of data.items) {

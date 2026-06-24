@@ -151,7 +151,8 @@ export interface paths {
         get: operations["get_me_api_v1_me_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Delete Account */
+        delete: operations["delete_account_api_v1_me_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -296,6 +297,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/browse/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Browse Articles */
+        get: operations["list_browse_articles_api_v1_browse_articles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/browse/taxonomy/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Browse Taxonomy Facets */
+        get: operations["get_browse_taxonomy_facets_api_v1_browse_taxonomy_facets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Calendar Articles */
+        get: operations["list_calendar_articles_api_v1_calendar_articles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/articles": {
         parameters: {
             query?: never;
@@ -303,8 +355,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Articles */
-        get: operations["list_articles_api_v1_articles_get"];
+        /**
+         * [已弃用] 请改用 GET /api/v1/browse/articles
+         * @deprecated
+         */
+        get: operations["list_articles_deprecated_api_v1_articles_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -381,6 +436,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/home/featured": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 首页全屏策展章节（FR-HOME-01） */
+        get: operations["get_home_featured_api_v1_home_featured_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/articles": {
         parameters: {
             query?: never;
@@ -416,6 +488,41 @@ export interface paths {
         head?: never;
         /** Update Article */
         patch: operations["update_article_api_v1_admin_articles__article_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/home/featured": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin 读取首页槽位列表 */
+        get: operations["admin_list_home_featured_api_v1_admin_home_featured_get"];
+        /** Admin 整表替换首页槽位 */
+        put: operations["admin_replace_home_featured_api_v1_admin_home_featured_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/home/featured/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin 预览首页槽位（不落库） */
+        post: operations["admin_preview_home_featured_api_v1_admin_home_featured_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/admin/articles/{article_id}/images": {
@@ -467,6 +574,23 @@ export interface paths {
          * @description 开发环境默认 501；配置 PURGE_WEBHOOK_SECRET 后向 Nuxt 内部端点发送失效请求。
          */
         post: operations["purge_article_cache_api_v1_admin_cache_purge_article_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cache/purge-home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 请求失效首页缓存（FR-HOME-03） */
+        post: operations["purge_home_cache_api_v1_admin_cache_purge_home_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -720,6 +844,10 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /** Scientific Name */
             scientific_name?: string | null;
             care?: components["schemas"]["CareSummary"];
@@ -772,6 +900,10 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /** Scientific Name */
             scientific_name?: string | null;
             care?: components["schemas"]["CareSummary"] | null;
@@ -803,11 +935,17 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /** Scientific Name */
             scientific_name?: string | null;
             /** Body Zh */
             body_zh?: string | null;
             care?: components["schemas"]["CareSummary"];
+            phenology?: components["schemas"]["PhenologySummary"];
+            morphology?: components["schemas"]["MorphologySummary"];
             /** Sources */
             sources?: components["schemas"]["SourceItem"][];
             /** Aliases */
@@ -956,6 +1094,10 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /**
              * Updated At
              * Format: date-time
@@ -963,6 +1105,11 @@ export interface components {
             updated_at: string;
             /** Tags */
             tags?: components["schemas"]["TagSummary"][];
+            /**
+             * Cover Url
+             * @description 封面图 public_url（派生自 is_cover 图鉴图）
+             */
+            cover_url?: string | null;
         };
         /** ArticleUpdateRequest */
         ArticleUpdateRequest: {
@@ -979,6 +1126,10 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /** Scientific Name */
             scientific_name?: string | null;
             care?: components["schemas"]["CareSummary"] | null;
@@ -1007,6 +1158,10 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /**
              * Updated At
              * Format: date-time
@@ -1016,6 +1171,8 @@ export interface components {
             tags?: components["schemas"]["TagSummary"][];
             phenology?: components["schemas"]["PhenologySummary"];
             morphology?: components["schemas"]["MorphologySummary"];
+            /** Cover Url */
+            cover_url?: string | null;
         };
         /** AuditLogItem */
         AuditLogItem: {
@@ -1051,6 +1208,51 @@ export interface components {
             file: string;
             /** Article Id */
             article_id?: string | null;
+            /** Context */
+            context?: string | null;
+        };
+        /** BrowseTaxonomyFacets */
+        BrowseTaxonomyFacets: {
+            /** Taxon Class */
+            taxon_class?: string[];
+            /** Taxon Order */
+            taxon_order?: string[];
+            /** Family */
+            family?: string[];
+            /** Genus */
+            genus?: string[];
+        };
+        /** CalendarArticleSummary */
+        CalendarArticleSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Title Zh */
+            title_zh: string;
+            /** Summary Zh */
+            summary_zh?: string | null;
+            /** Family Zh */
+            family_zh?: string | null;
+            /** Genus Zh */
+            genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Tags */
+            tags?: components["schemas"]["TagSummary"][];
+            phenology?: components["schemas"]["PhenologySummary"];
+            /** Cover Url */
+            cover_url?: string | null;
         };
         /**
          * CareSummary
@@ -1127,6 +1329,16 @@ export interface components {
         ContributionSubmitRequest: {
             snapshot: components["schemas"]["ContributionSnapshot"];
         };
+        /** DeleteAccountRequest */
+        DeleteAccountRequest: {
+            /** Password */
+            password: string;
+            /**
+             * Confirm
+             * @description 须为 true 才执行注销
+             */
+            confirm: boolean;
+        };
         /** FavoriteCreateRequest */
         FavoriteCreateRequest: {
             /**
@@ -1156,6 +1368,181 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HomeFeaturedAdminListResponse */
+        HomeFeaturedAdminListResponse: {
+            /** Items */
+            items?: components["schemas"]["HomeFeaturedSlotAdmin"][];
+        };
+        /** HomeFeaturedPreviewRequest */
+        HomeFeaturedPreviewRequest: {
+            /** Slots */
+            slots?: components["schemas"]["HomeFeaturedSlotUpsertItem"][];
+        };
+        /** HomeFeaturedPublicResponse */
+        HomeFeaturedPublicResponse: {
+            /** Items */
+            items?: components["schemas"]["HomeFeaturedSlotPublic"][];
+        };
+        /** HomeFeaturedReplaceRequest */
+        HomeFeaturedReplaceRequest: {
+            /** Slots */
+            slots?: components["schemas"]["HomeFeaturedSlotUpsertItem"][];
+        };
+        /** HomeFeaturedSlotAdmin */
+        HomeFeaturedSlotAdmin: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Article Id
+             * Format: uuid
+             */
+            article_id: string;
+            /** Article Slug */
+            article_slug: string;
+            /** Article Title Zh */
+            article_title_zh: string;
+            /** Article Status */
+            article_status: string;
+            /** Sort Order */
+            sort_order: number;
+            /** Is Enabled */
+            is_enabled: boolean;
+            /** Display Name Zh */
+            display_name_zh?: string | null;
+            /** Epigraph Zh */
+            epigraph_zh?: string | null;
+            /** Floriography Zh */
+            floriography_zh?: string | null;
+            /** Whisper Zh */
+            whisper_zh?: string | null;
+            /** Persona Zh */
+            persona_zh?: string | null;
+            /** Habit Whisper Zh */
+            habit_whisper_zh?: string | null;
+            /** Region Whisper Zh */
+            region_whisper_zh?: string | null;
+            /** Cta Label Zh */
+            cta_label_zh?: string | null;
+            /** Cover Object Key */
+            cover_object_key?: string | null;
+            /** Cover Alt Zh */
+            cover_alt_zh?: string | null;
+            /** Cover Fallback Css */
+            cover_fallback_css?: string | null;
+            /**
+             * Cover Focal Point
+             * @default center
+             */
+            cover_focal_point: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * HomeFeaturedSlotPublic
+         * @description 访客首页全屏章节 DTO（字段已 resolve）。
+         */
+        HomeFeaturedSlotPublic: {
+            /** Slug */
+            slug: string;
+            /**
+             * Article Id
+             * Format: uuid
+             */
+            article_id: string;
+            /** Sort Order */
+            sort_order: number;
+            /** Display Name Zh */
+            display_name_zh: string;
+            /** Epigraph Zh */
+            epigraph_zh?: string | null;
+            /** Floriography Zh */
+            floriography_zh?: string | null;
+            /** Whisper Zh */
+            whisper_zh?: string | null;
+            /** Persona Zh */
+            persona_zh?: string | null;
+            /** Habit Whisper Zh */
+            habit_whisper_zh?: string | null;
+            /** Region Whisper Zh */
+            region_whisper_zh?: string | null;
+            /**
+             * Cta Label Zh
+             * @default 阅读条目
+             */
+            cta_label_zh: string;
+            /** Cover Url */
+            cover_url?: string | null;
+            /** Cover Alt Zh */
+            cover_alt_zh: string;
+            /**
+             * Cover Fallback Css
+             * @default linear-gradient(165deg, #f6fafc 0%, #eef5f6 42%, #e8f0ec 100%)
+             */
+            cover_fallback_css: string;
+            /**
+             * Cover Focal Point
+             * @default center
+             */
+            cover_focal_point: string;
+        };
+        /**
+         * HomeFeaturedSlotUpsertItem
+         * @description Admin PUT /admin/home/featured 单项。
+         */
+        HomeFeaturedSlotUpsertItem: {
+            /** Id */
+            id?: string | null;
+            /**
+             * Article Id
+             * Format: uuid
+             */
+            article_id: string;
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Is Enabled
+             * @default true
+             */
+            is_enabled: boolean;
+            /** Display Name Zh */
+            display_name_zh?: string | null;
+            /** Epigraph Zh */
+            epigraph_zh?: string | null;
+            /** Floriography Zh */
+            floriography_zh?: string | null;
+            /** Whisper Zh */
+            whisper_zh?: string | null;
+            /** Persona Zh */
+            persona_zh?: string | null;
+            /** Habit Whisper Zh */
+            habit_whisper_zh?: string | null;
+            /** Region Whisper Zh */
+            region_whisper_zh?: string | null;
+            /** Cta Label Zh */
+            cta_label_zh?: string | null;
+            /** Cover Object Key */
+            cover_object_key?: string | null;
+            /** Cover Alt Zh */
+            cover_alt_zh?: string | null;
+            /** Cover Fallback Css */
+            cover_fallback_css?: string | null;
+            /**
+             * Cover Focal Point
+             * @default center
+             */
+            cover_focal_point: string;
         };
         /** LoginRequest */
         LoginRequest: {
@@ -1212,12 +1599,18 @@ export interface components {
             leaf_phylotaxy?: string | null;
             /** Leaf Shape Simple */
             leaf_shape_simple?: string | null;
+            /** Leaf Texture */
+            leaf_texture?: string | null;
+            /** Leaf Persistence */
+            leaf_persistence?: string | null;
             /** Inflorescence Type */
             inflorescence_type?: string | null;
             /** Flower Symmetry */
             flower_symmetry?: string | null;
             /** Flower Colors */
             flower_colors?: string[];
+            /** Display Roles */
+            display_roles?: string[];
         };
         /** NoteListItem */
         NoteListItem: {
@@ -1335,6 +1728,19 @@ export interface components {
         PaginatedResponse_AuditLogItem_: {
             /** Items */
             items: components["schemas"]["AuditLogItem"][];
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+            /** Total */
+            total: number;
+            /** Total Pages */
+            total_pages: number;
+        };
+        /** PaginatedResponse[CalendarArticleSummary] */
+        PaginatedResponse_CalendarArticleSummary_: {
+            /** Items */
+            items: components["schemas"]["CalendarArticleSummary"][];
             /** Page */
             page: number;
             /** Page Size */
@@ -1504,6 +1910,10 @@ export interface components {
             family_zh?: string | null;
             /** Genus Zh */
             genus_zh?: string | null;
+            /** Class Zh */
+            class_zh?: string | null;
+            /** Order Zh */
+            order_zh?: string | null;
             /**
              * Updated At
              * Format: date-time
@@ -1511,6 +1921,11 @@ export interface components {
             updated_at: string;
             /** Tags */
             tags?: components["schemas"]["TagSummary"][];
+            /**
+             * Cover Url
+             * @description 封面图 public_url（派生自 is_cover 图鉴图）
+             */
+            cover_url?: string | null;
             /**
              * Match Snippet
              * @description 命中摘要片段（搜索页展示，FR-SEARCH-03）
@@ -1835,6 +2250,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserPublic"];
+                };
+            };
+        };
+    };
+    delete_account_api_v1_me_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -2172,9 +2618,12 @@ export interface operations {
                 bloom_month_end?: number | null;
                 leaf_phylotaxy?: string | null;
                 leaf_shape_simple?: string | null;
+                leaf_texture?: string | null;
+                leaf_persistence?: string | null;
                 inflorescence_type?: string | null;
                 flower_symmetry?: string | null;
                 flower_colors?: string[] | null;
+                display_roles?: string[] | null;
             };
             header?: never;
             path?: never;
@@ -2202,7 +2651,111 @@ export interface operations {
             };
         };
     };
-    list_articles_api_v1_articles_get: {
+    list_browse_articles_api_v1_browse_articles_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                taxon_class?: string | null;
+                taxon_order?: string | null;
+                family?: string | null;
+                genus?: string | null;
+                topic?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResponse_ArticleSummary_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_browse_taxonomy_facets_api_v1_browse_taxonomy_facets_get: {
+        parameters: {
+            query?: {
+                taxon_class?: string | null;
+                taxon_order?: string | null;
+                family?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowseTaxonomyFacets"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_calendar_articles_api_v1_calendar_articles_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                month?: number | null;
+                season?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResponse_CalendarArticleSummary_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_articles_deprecated_api_v1_articles_get: {
         parameters: {
             query?: {
                 page?: number;
@@ -2315,15 +2868,15 @@ export interface operations {
             query?: {
                 page?: number;
                 page_size?: number;
-                bloom_season?: string[] | null;
                 plant_habit?: string | null;
-                bloom_month_start?: number | null;
-                bloom_month_end?: number | null;
                 leaf_phylotaxy?: string | null;
                 leaf_shape_simple?: string | null;
+                leaf_texture?: string | null;
+                leaf_persistence?: string | null;
                 inflorescence_type?: string | null;
                 flower_symmetry?: string | null;
                 flower_colors?: string[] | null;
+                display_roles?: string[] | null;
             };
             header?: never;
             path?: never;
@@ -2380,6 +2933,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_home_featured_api_v1_home_featured_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeFeaturedPublicResponse"];
                 };
             };
         };
@@ -2545,6 +3118,92 @@ export interface operations {
             };
         };
     };
+    admin_list_home_featured_api_v1_admin_home_featured_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeFeaturedAdminListResponse"];
+                };
+            };
+        };
+    };
+    admin_replace_home_featured_api_v1_admin_home_featured_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeFeaturedReplaceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeFeaturedAdminListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_preview_home_featured_api_v1_admin_home_featured_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeFeaturedPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeFeaturedPublicResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     attach_article_image_api_v1_admin_articles__article_id__images_post: {
         parameters: {
             query?: never;
@@ -2675,6 +3334,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description purge 未配置（开发默认） */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description purge webhook 调用失败 */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    purge_home_cache_api_v1_admin_cache_purge_home_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description purge webhook 已调用 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurgeArticleResponse"];
                 };
             };
             /** @description purge 未配置（开发默认） */

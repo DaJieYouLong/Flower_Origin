@@ -2,9 +2,8 @@
   <div class="mx-auto max-w-3xl pb-12">
     <article class="prose prose-slate max-w-none space-y-6 rounded-2xl bg-surface-elevated p-8 shadow-sm ring-1 ring-edge">
       <header class="space-y-2 not-prose">
-        <p class="text-xs font-semibold uppercase tracking-wide text-primary">REQ-LEGAL-01 · 03</p>
         <h1 class="text-3xl font-bold tracking-tight text-ink">隐私政策</h1>
-        <p class="text-sm text-ink-muted">生效日期：2026 年 5 月 26 日 · V1 草案（上线前建议经法务审阅）</p>
+        <p class="text-sm text-ink-muted">生效日期：2026 年 5 月 26 日</p>
       </header>
 
       <section>
@@ -18,7 +17,7 @@
       </section>
 
       <section>
-        <h2>2. Cookie 与会话（REQ-LEGAL-03）</h2>
+        <h2>2. Cookie 与会话</h2>
         <p>
           登录成功后，服务端通过名为 <code>session</code> 的 HttpOnly Cookie 维持会话，用于识别已登录用户并保护写操作。
           该 Cookie 不含明文密码；您退出登录或会话过期后将失效。
@@ -44,7 +43,7 @@
       </section>
 
       <section>
-        <h2>5. 帐号注销与删除（FR-USER-08）</h2>
+        <h2>5. 帐号注销与删除</h2>
         <p>您申请注销后，我们将：</p>
         <ul>
           <li>删除或匿名化<strong>收藏、私有笔记、待审草稿</strong>及可识别个人身份的信息；</li>
@@ -80,6 +79,6 @@
 <script setup lang="ts">
 useSiteSeo({
   title: '隐私政策',
-  description: '花卉百科个人信息、Cookie 会话、日志保留与帐号注销说明（REQ-LEGAL-03）。',
+  description: '花卉百科个人信息、Cookie 会话、日志保留与帐号注销说明。',
 })
 </script>

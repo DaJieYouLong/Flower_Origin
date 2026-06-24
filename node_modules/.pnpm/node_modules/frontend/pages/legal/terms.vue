@@ -2,9 +2,8 @@
   <div class="mx-auto max-w-3xl pb-12">
     <article class="prose prose-slate max-w-none space-y-6 rounded-2xl bg-surface-elevated p-8 shadow-sm ring-1 ring-edge">
       <header class="space-y-2 not-prose">
-        <p class="text-xs font-semibold uppercase tracking-wide text-primary">REQ-LEGAL-01 · 02</p>
         <h1 class="text-3xl font-bold tracking-tight text-ink">用户协议</h1>
-        <p class="text-sm text-ink-muted">生效日期：2026 年 5 月 26 日 · V1 草案（上线前建议经法务审阅）</p>
+        <p class="text-sm text-ink-muted">生效日期：2026 年 5 月 26 日</p>
       </header>
 
       <section>
@@ -25,7 +24,7 @@
       </section>
 
       <section>
-        <h2>3. 内容免责（REQ-LEGAL-02）</h2>
+        <h2>3. 内容免责</h2>
         <p>
           本网站条目中的养护、观赏、毒性、物候与形态描述等信息<strong>仅作一般科普与参考</strong>，
           不构成植保处方、农药或兽药使用指导，亦不构成任何医疗健康或专业园艺建议。
@@ -61,6 +60,6 @@
 <script setup lang="ts">
 useSiteSeo({
   title: '用户协议',
-  description: '花卉百科用户使用条款、内容免责与帐号规范（REQ-LEGAL-01～02）。',
+  description: '花卉百科用户使用条款、内容免责与帐号规范。',
 })
 </script>

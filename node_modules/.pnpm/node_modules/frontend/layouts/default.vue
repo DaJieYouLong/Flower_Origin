@@ -14,6 +14,7 @@
       </div>
     </main>
     <SiteFooter />
+    <CatalogCompareFloatingBar />
   </div>
 </template>
 

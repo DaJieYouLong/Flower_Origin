@@ -3,8 +3,7 @@
     <div>
       <h1 class="text-2xl font-semibold text-ink">审计日志</h1>
       <p class="mt-2 max-w-2xl text-sm text-ink-muted">
-        只读列表，对应 <code class="rounded bg-primary-muted/25 px-1 text-xs">GET /api/v1/admin/audit-log</code>（FR-ADM-07）。
-        审核通过、驳回与举报结案等操作会追加写入。
+        审核通过、驳回与举报结案等操作会记录在此。
       </p>
     </div>
 

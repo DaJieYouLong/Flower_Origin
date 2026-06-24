@@ -16,11 +16,5 @@
 </template>
 
 <script setup lang="ts">
-const links = [
-  { label: '帐户与安全', to: '/me/account' },
-  { label: '我的收藏', to: '/me/favorites' },
-  { label: '我的笔记', to: '/me/notes' },
-  { label: '我的贡献', to: '/me/contributions' },
-  { label: '通知', to: '/me/notifications' },
-] as const
+const { links } = useMeNavLinks()
 </script>

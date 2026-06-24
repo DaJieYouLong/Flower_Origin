@@ -17,8 +17,17 @@ const html = computed(() => renderMarkdown(props.markdown))
   @apply text-2xl font-semibold tracking-tight text-ink;
 }
 
+.article-markdown :deep(h2:first-child),
+.article-markdown :deep(h1:first-child) {
+  @apply mt-0;
+}
+
 .article-markdown :deep(h2) {
   @apply mt-8 text-xl font-semibold text-ink;
+}
+
+.article-markdown :deep(h2:not(:first-child)) {
+  @apply mt-10;
 }
 
 .article-markdown :deep(h3) {

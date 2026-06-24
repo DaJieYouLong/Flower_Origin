@@ -7,7 +7,7 @@ const tagSlug = computed(() => {
 })
 
 await navigateTo(
-  { path: '/browse', query: tagSlug.value ? { tag: tagSlug.value } : {} },
+  { path: '/browse', query: tagSlug.value ? { topic: tagSlug.value } : {} },
   { replace: true },
 )
 </script>

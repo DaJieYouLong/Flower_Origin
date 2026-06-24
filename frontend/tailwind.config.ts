@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss'
 
 /**
- * UI token 对齐 docs/UI-基调与技术选型.md §2（语义映射）
+ * UI token 对齐 docs/frontend/UI-基调与技术选型.md §2（语义映射）
  */
 export default {
   content: [

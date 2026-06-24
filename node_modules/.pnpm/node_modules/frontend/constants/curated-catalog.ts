@@ -55,7 +55,7 @@ export const CURATED_CATALOG: CuratedCatalogRecord[] = [
 /** SRS §7.5.1 允许值（用于图鉴筛选 UI，与文档一致） */
 export const BLOOM_SEASON_OPTIONS = ['春', '夏', '秋', '冬', '全年', '多季'] as const
 
-/** 图鉴：生活型筛选（单选，含「全部」） */
+/** 图鉴：生活型筛选（单选） */
 export const PLANT_HABIT_FILTER_OPTIONS = [
   '草本',
   '亚灌木',
@@ -66,6 +66,36 @@ export const PLANT_HABIT_FILTER_OPTIONS = [
   '球根／鳞茎类',
   '水生',
   '其他',
+  '不确定',
+] as const
+
+export const LEAF_TEXTURE_FILTER_OPTIONS = [
+  '皮革质',
+  '纸质',
+  '蜡质',
+  '肉质',
+  '膜质',
+  '毛茸',
+  '其他',
+  '不确定',
+] as const
+
+export const LEAF_PERSISTENCE_FILTER_OPTIONS = [
+  '常绿',
+  '落叶',
+  '半常绿',
+  '不确定',
+] as const
+
+export const DISPLAY_ROLE_FILTER_OPTIONS = [
+  '观花',
+  '观叶',
+  '观果',
+  '观茎',
+  '多肉',
+  '攀援',
+  '地被',
+  '芳香',
   '不确定',
 ] as const
 

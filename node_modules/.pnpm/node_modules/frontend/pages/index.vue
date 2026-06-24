@@ -1,119 +1,130 @@
 <template>
   <div class="flex flex-1 flex-col">
-    <!-- Hero：整块背景铺满视口；栅格与其它页一致仅控制内容留白 -->
     <section
       aria-label="站点首屏"
-      class="relative isolate grid min-h-[100dvh] w-screen max-w-none shrink-0 gap-10 bg-surface-base px-5 py-[max(1.5rem,calc(env(safe-area-inset-bottom)_+_0.75rem))] sm:gap-12 sm:px-8 sm:py-12 lg:min-h-[100dvh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-x-10 xl:gap-x-14 xl:gap-y-10 xl:px-14 xl:py-14"
+      class="relative isolate flex min-h-[100dvh] w-screen max-w-none shrink-0 flex-col items-center justify-center overflow-hidden px-5 py-[max(2rem,calc(env(safe-area-inset-bottom)_+_1rem))] sm:px-8 lg:px-14"
       style="margin-left: calc(50% - 50vw)"
     >
-      <!-- 与下方花艺图的首帧衔接 -->
+      <!-- flower.svg 全屏背景 -->
       <div
-        class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-stone-900/14 via-stone-900/5 to-transparent sm:h-28"
+        class="home-hero-bg pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
+      <div class="home-glass-scrim" aria-hidden="true" />
+      <div class="home-glass-scrim-radial" aria-hidden="true" />
+      <div class="home-glass-scrim-edge-bottom z-[1]" aria-hidden="true" />
 
-      <div class="relative z-[2] flex max-w-none flex-col justify-center space-y-7 lg:pr-4">
+      <!-- 居中内容 -->
+      <div class="relative z-[2] flex w-full max-w-3xl flex-col items-center text-center">
         <p
           class="text-sm font-semibold uppercase tracking-[0.2em] text-primary"
           v-bind="heroRevealBind(36)"
         >
           植物园图鉴 · 纸质图谱气质
         </p>
+
         <h1
-          class="text-balance text-4xl font-semibold tracking-tight text-ink lg:text-[2.75rem] lg:leading-tight"
+          class="mt-5 text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl sm:leading-tight"
           v-bind="heroRevealBind(102)"
         >
           花卉知识图谱与百科条目
         </h1>
+
         <p
-          class="max-w-[65ch] text-[15px] leading-relaxed text-ink-muted"
+          class="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-muted"
           v-bind="heroRevealBind(168)"
         >
-          在百科与图鉴中查辨识、养护与文化意象；检索请用<strong class="font-medium text-ink">页面顶部</strong>搜索框，回车后进入搜索结果页。
+          辨识、养护与文化意象，一站查阅
         </p>
 
-        <div class="flex flex-wrap gap-3 pt-1">
-          <NuxtLink
-            class="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90 active:opacity-95"
-            to="/browse"
-            v-bind="heroRevealBind(242)"
-          >
+        <form
+          class="mt-8 w-full max-w-xl"
+          role="search"
+          v-bind="heroRevealBind(220)"
+          @submit.prevent="onHeroSearch"
+        >
+          <label class="sr-only" for="hero-search">全站检索</label>
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div class="relative min-w-0 flex-1">
+              <input
+                id="hero-search"
+                v-model.trim="heroQuery"
+                type="search"
+                name="q"
+                maxlength="128"
+                placeholder="搜索花卉名称、百科关键词…"
+                autocomplete="off"
+                class="h-12 w-full rounded-xl border border-edge/80 bg-surface-elevated/80 pl-11 pr-4 text-sm text-ink shadow-sm outline-none placeholder:text-ink-muted backdrop-blur-md focus-visible:ring-2 focus-visible:ring-primary"
+              >
+              <svg
+                class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <button type="submit" class="ui-btn-primary h-12 shrink-0 px-6 sm:min-w-[6.5rem]">
+              搜索
+            </button>
+          </div>
+        </form>
+
+        <div
+          class="mt-6 flex flex-wrap items-center justify-center gap-3"
+          v-bind="heroRevealBind(292)"
+        >
+          <NuxtLink class="ui-btn-secondary min-h-11" to="/browse">
             百科浏览
           </NuxtLink>
-          <NuxtLink
-            class="inline-flex min-h-11 items-center justify-center rounded-xl border border-edge bg-surface-elevated px-5 py-2.5 text-sm font-medium text-ink hover:border-primary hover:text-primary active:opacity-95"
-            to="/atlas"
-            v-bind="heroRevealBind(292)"
-          >
+          <NuxtLink class="ui-btn-secondary min-h-11" to="/atlas">
             图鉴筛选
           </NuxtLink>
-          <NuxtLink
-            class="inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-medium text-ink-muted ring-1 ring-edge hover:bg-surface-elevated hover:text-primary active:opacity-95"
-            to="/search"
-            v-bind="heroRevealBind(348)"
-          >
-            打开搜索页
+          <NuxtLink class="ui-btn-secondary min-h-11" to="/calendar">
+            花历
           </NuxtLink>
         </div>
-      </div>
 
-      <aside class="relative z-[2] flex min-w-0 items-stretch lg:justify-end">
-        <div class="flex w-full max-w-none flex-col justify-center">
-          <figure
-            class="overflow-hidden rounded-xl bg-primary-muted/20 ring-1 ring-edge/80"
-            v-bind="heroRevealBind(188)"
+        <p
+          class="mt-10 flex items-center justify-center gap-2 text-xs text-ink-muted"
+          v-bind="heroRevealBind(360)"
+        >
+          <span
+            aria-hidden="true"
+            class="motion-safe:inline-block motion-safe:animate-home-bob-y motion-reduce:animate-none"
           >
-            <img
-              src="/images/flower.svg"
-              width="1408"
-              height="768"
-              alt=""
-              decoding="async"
-              fetchpriority="high"
-              class="mx-auto block h-auto w-full max-h-[min(56svh,34rem)] object-contain sm:max-h-[min(52svh,36rem)] lg:max-h-[min(58svh,36rem)]"
-              role="presentation"
-            >
-            <figcaption class="sr-only">首屏图谱风插画占位</figcaption>
-          </figure>
-          <p
-            class="mt-4 flex items-center justify-center gap-2 text-xs leading-relaxed text-ink-muted"
-            v-bind="heroRevealBind(392)"
-          >
-            <span
-              aria-hidden="true"
-              class="motion-safe:inline-block motion-safe:animate-home-bob-y motion-reduce:animate-none"
-            >
-              ↓
-            </span>
-            <span>向下滑动，逐个浏览全屏花艺章节</span>
-          </p>
-        </div>
-      </aside>
+            ↓
+          </span>
+          <span>向下滑动，浏览精选花艺章节</span>
+        </p>
+      </div>
     </section>
 
     <HomeFlowerFullScreenChapter
-      v-for="(entry, i) in FEATURED_FLORIOGRAPHY"
+      v-for="entry in featuredChapters"
       :key="entry.slug"
       :item="entry"
-      :prioritize-cover="i === 0"
     />
 
-    <section class="border-t border-edge px-5 py-14 sm:px-8 sm:py-16 lg:px-14 xl:px-16" aria-label="站内更多入口">
-      <div class="mx-auto flex max-w-screen-2xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+    <section
+      class="relative isolate overflow-hidden border-t border-edge/40 bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-14 xl:px-16"
+      aria-label="站内更多入口"
+      style="margin-left: calc(50% - 50vw); width: 100vw; max-width: none"
+    >
+      <div class="home-hero-bg pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+      <div class="home-glass-scrim" aria-hidden="true" />
+      <div class="home-glass-scrim-radial" aria-hidden="true" />
+      <div class="home-glass-panel relative z-10 mx-auto flex max-w-screen-2xl flex-col items-center gap-6 p-6 text-center sm:flex-row sm:justify-between sm:p-8 sm:text-left">
         <p class="max-w-xl text-sm text-ink-muted">
-          想按科属、花期或形态浏览？可从百科浏览或图鉴进入；关键词请用<strong class="font-medium text-ink">页面顶部</strong>搜索框。
+          按科属、花期或形态浏览，发现更多花卉条目
         </p>
-        <div class="flex flex-wrap gap-3">
-          <NuxtLink
-            to="/browse"
-            class="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-[rgb(40_45_38)] hover:opacity-90"
-          >
+        <div class="flex flex-wrap justify-center gap-3 sm:justify-end">
+          <NuxtLink to="/browse" class="ui-btn-primary min-h-11">
             百科浏览
           </NuxtLink>
-          <NuxtLink
-            to="/atlas"
-            class="inline-flex min-h-11 items-center justify-center rounded-xl border border-edge bg-surface-elevated px-5 py-2.5 text-sm font-medium text-ink hover:border-primary"
-          >
+          <NuxtLink to="/atlas" class="ui-btn-secondary min-h-11">
             图鉴筛选
           </NuxtLink>
         </div>
@@ -123,9 +134,20 @@
 </template>
 
 <script setup lang="ts">
-import { FEATURED_FLORIOGRAPHY } from '~/constants/home-featured-floriography'
+const { data: featuredData } = await useHomeFeaturedChapters()
+const featuredChapters = computed(() => featuredData.value ?? [])
 
+const heroQuery = ref('')
+const router = useRouter()
 const heroReveal = ref(false)
+
+function onHeroSearch() {
+  if (!heroQuery.value) {
+    navigateTo('/search')
+    return
+  }
+  router.push({ path: '/search', query: { q: heroQuery.value } })
+}
 
 /** 首屏递进显现：仅 motion-safe；motion-reduce 保持静态不透明 */
 function heroRevealBind(delayMs: number) {
@@ -154,7 +176,6 @@ function disableHomeSmoothScroll() {
 
 onMounted(() => {
   enableHomeSmoothScroll()
-  // 双帧后再显现，避开首帧布局抖动
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       heroReveal.value = true

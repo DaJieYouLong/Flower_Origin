@@ -1,0 +1,280 @@
+{
+  "articles": [
+    {
+      "slug": "lian",
+      "title_zh": "莲",
+      "summary_zh": "莲，多年生水生草本，夏日花开满塘，粉白相间，香远益清。既是观赏花卉，也为传统食材，具有深厚的文化意蕴。",
+      "body_zh": "## 识别要点\n\n莲为睡莲科莲属多年生水生草本植物。根状茎横生，肥厚，节间膨大，叶盾状圆形，直径可达数十厘米，叶柄长而中空。花单生于花葶顶端，花瓣多数，嵌生在花托穴内，花色有粉红、白、淡紫等。果实为坚果，椭圆形或卵形。\n\n## 文化意象\n\n莲自古便是高洁品格的象征，「出淤泥而不染，濯清涟而不妖」的千古名句流传至今。佛教中莲为圣花，代表着清净与超脱。夏日赏荷、秋日采莲，已融入中国人的生活美学。",
+      "family_zh": "睡莲科",
+      "genus_zh": "莲属",
+      "scientific_name": "Nelumbo nucifera",
+      "aliases": [
+        "荷花",
+        "芙蓉",
+        "菡萏",
+        "芙蕖"
+      ],
+      "tag_slugs": [
+        "aquatic"
+      ],
+      "phenology": {
+        "bloom_month_start": 6,
+        "bloom_month_end": 9,
+        "bloom_season_tags": [
+          "夏"
+        ]
+      },
+      "morphology": {
+        "plant_habit": "水生",
+        "leaf_phylotaxy": "基生",
+        "leaf_shape_simple": "掌状",
+        "inflorescence_type": "单生",
+        "flower_symmetry": "辐射对称",
+        "flower_colors": [
+          "粉",
+          "白",
+          "红"
+        ]
+      },
+      "care": {
+        "light": "全日照",
+        "watering": "保持湿润",
+        "soil": "富含有机质的塘泥或淤泥，水深30-150厘米",
+        "hardiness_zone": "USDA 4-10",
+        "temperature_note": "耐寒性较强，冬季水下部分可耐-10℃以下",
+        "fertilizer_note": "生长期可施少量缓释肥",
+        "toxicity_note": null
+      },
+      "sources": [
+        {
+          "source_url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:605428-1",
+          "license": "CC BY 4.0",
+          "display_name": "Kew's Plants of the World Online",
+          "verified_by_admin": true
+        }
+      ]
+    },
+    {
+      "slug": "meihua",
+      "title_zh": "梅花",
+      "summary_zh": "梅花，蔷薇科李属小乔木或灌木，是中国十大名花之首，以凌寒独自开的傲骨品格著称，早春时节绽放。",
+      "body_zh": "## 识别要点\n\n梅花为蔷薇科李属小乔木或灌木，高可达5-10米。树皮浅灰色或带绿色，小枝绿色，光滑无毛。叶片卵形或椭圆形，叶边具细锐锯齿。花单生或有时2朵同生于1芽内，直径2-2.5厘米，香味浓郁，先于叶开放；花瓣5，白色至粉红色。\n\n## 文化意象\n\n梅花与兰、竹、菊并称「四君子」，与松、竹并称「岁寒三友」。王安石「墙角数枝梅，凌寒独自开」道尽了梅花的孤傲品格。在中国传统文化中，梅花代表着坚韧不拔、高洁孤傲的精神。",
+      "family_zh": "蔷薇科",
+      "genus_zh": "李属",
+      "scientific_name": "Prunus mume",
+      "aliases": [
+        "春梅",
+        "干枝梅",
+        "酸梅"
+      ],
+      "tag_slugs": [
+        "cool-climate",
+        "sun-loving"
+      ],
+      "phenology": {
+        "bloom_month_start": 1,
+        "bloom_month_end": 3,
+        "bloom_season_tags": [
+          "冬",
+          "春"
+        ]
+      },
+      "morphology": {
+        "plant_habit": "灌木",
+        "leaf_phylotaxy": "互生",
+        "leaf_shape_simple": "卵形",
+        "inflorescence_type": "单生",
+        "flower_symmetry": "辐射对称",
+        "flower_colors": [
+          "白",
+          "粉",
+          "红"
+        ]
+      },
+      "care": {
+        "light": "全日照",
+        "watering": "见干见湿",
+        "soil": "疏松肥沃、排水良好的沙质壤土，微酸性为佳",
+        "hardiness_zone": "USDA 6-9",
+        "temperature_note": "耐寒性强，可耐-15℃",
+        "fertilizer_note": "花后施复合肥，秋季施有机肥",
+        "toxicity_note": null
+      },
+      "sources": [
+        {
+          "source_url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:72995-2",
+          "license": "CC BY 4.0",
+          "display_name": "Kew's Plants of the World Online",
+          "verified_by_admin": true
+        }
+      ]
+    },
+    {
+      "slug": "yueji",
+      "title_zh": "月季",
+      "summary_zh": "月季，蔷薇科蔷薇属直立灌木，被誉为「花中皇后」，品种繁多，四季开花，是现代玫瑰的重要亲本。",
+      "body_zh": "## 识别要点\n\n月季为蔷薇科蔷薇属直立灌木，高1-2米。小枝有短粗的钩状皮刺。羽状复叶，小叶3-5，宽卵形至卵状长圆形。花几朵集生，稀单生，直径4-5厘米；花瓣重瓣至半重瓣，红、粉、白、黄等多种颜色。\n\n## 栽培品种\n\n现代月季品种多达数万，分为杂交茶香月季、丰花月季、藤本月季、微型月季等多个品类。中国是月季的故乡，现代月季的多数品种都含有中国月季的血统。",
+      "family_zh": "蔷薇科",
+      "genus_zh": "蔷薇属",
+      "scientific_name": "Rosa chinensis",
+      "aliases": [
+        "月月红",
+        "长春花",
+        "斗雪红"
+      ],
+      "tag_slugs": [
+        "sun-loving"
+      ],
+      "phenology": {
+        "bloom_month_start": 4,
+        "bloom_month_end": 11,
+        "bloom_season_tags": [
+          "春",
+          "夏",
+          "秋"
+        ]
+      },
+      "morphology": {
+        "plant_habit": "灌木",
+        "leaf_phylotaxy": "互生",
+        "leaf_shape_simple": "卵形",
+        "inflorescence_type": "伞形",
+        "flower_symmetry": "辐射对称",
+        "flower_colors": [
+          "红",
+          "粉",
+          "白",
+          "黄",
+          "橙"
+        ]
+      },
+      "care": {
+        "light": "全日照",
+        "watering": "见干见湿",
+        "soil": "肥沃疏松、排水良好的微酸性壤土",
+        "hardiness_zone": "USDA 6-9",
+        "temperature_note": "耐寒性中等，北方需防寒",
+        "fertilizer_note": "花期薄肥勤施",
+        "toxicity_note": null
+      },
+      "sources": [
+        {
+          "source_url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:733449-1",
+          "license": "CC BY 4.0",
+          "display_name": "Kew's Plants of the World Online",
+          "verified_by_admin": true
+        }
+      ]
+    },
+    {
+      "slug": "mudan",
+      "title_zh": "牡丹",
+      "summary_zh": "牡丹，芍药科芍药属落叶灌木，被誉为「花中之王」，花大而艳丽，是富贵吉祥的象征，深受国人喜爱。",
+      "body_zh": "## 识别要点\n\n牡丹为芍药科芍药属落叶灌木，高可达2米。茎粗壮，二回三出羽状复叶，小叶卵形或长卵形。花单生枝顶，直径10-30厘米；花瓣5或重瓣，玫瑰色、红紫色、粉红色至白色。\n\n## 文化意象\n\n牡丹自唐代起便被奉为「国色天香」，刘禹锡「唯有牡丹真国色，花开时节动京城」道出了牡丹的王者风范。如今，牡丹是洛阳和菏泽的市花，也是中国传统文化中富贵、繁荣的象征。",
+      "family_zh": "芍药科",
+      "genus_zh": "芍药属",
+      "scientific_name": "Paeonia suffruticosa",
+      "aliases": [
+        "洛阳花",
+        "富贵花",
+        "百两金"
+      ],
+      "tag_slugs": [
+        "sun-loving",
+        "cool-climate"
+      ],
+      "phenology": {
+        "bloom_month_start": 4,
+        "bloom_month_end": 5,
+        "bloom_season_tags": [
+          "春"
+        ]
+      },
+      "morphology": {
+        "plant_habit": "灌木",
+        "leaf_phylotaxy": "互生",
+        "leaf_shape_simple": "卵形",
+        "inflorescence_type": "单生",
+        "flower_symmetry": "辐射对称",
+        "flower_colors": [
+          "红",
+          "粉",
+          "白",
+          "紫",
+          "黄"
+        ]
+      },
+      "care": {
+        "light": "全日照",
+        "watering": "见干见湿",
+        "soil": "深厚肥沃、排水良好的中性或微碱性沙质壤土",
+        "hardiness_zone": "USDA 4-8",
+        "temperature_note": "耐寒性强，但忌湿热",
+        "fertilizer_note": "秋季施基肥，春季追肥",
+        "toxicity_note": null
+      },
+      "sources": [
+        {
+          "source_url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:711306-1",
+          "license": "CC BY 4.0",
+          "display_name": "Kew's Plants of the World Online",
+          "verified_by_admin": true
+        }
+      ]
+    },
+    {
+      "slug": "shuixian",
+      "title_zh": "水仙",
+      "summary_zh": "水仙，石蒜科水仙属多年生草本，冬季温室水培开花，清香淡雅，是春节期间的传统年宵花卉。",
+      "body_zh": "## 识别要点\n\n水仙为石蒜科水仙属多年生草本。鳞茎卵球形，叶扁平带状，宽线形。花茎从叶丛中抽出，伞形花序，花4-8朵；花冠白色，副花冠黄色呈杯状，极香。\n\n## 文化意象\n\n水仙被誉为「凌波仙子」，在寒冬中绽放，象征着纯洁与高尚。春节期间水培水仙是传统习俗，寓意「新年吉祥」。福建漳州和浙江舟山是水仙的主要产地。",
+      "family_zh": "石蒜科",
+      "genus_zh": "水仙属",
+      "scientific_name": "Narcissus tazetta",
+      "aliases": [
+        "凌波仙子",
+        "玉玲珑",
+        "天葱"
+      ],
+      "tag_slugs": [
+        "aquatic",
+        "cool-climate"
+      ],
+      "phenology": {
+        "bloom_month_start": 12,
+        "bloom_month_end": 3,
+        "bloom_season_tags": [
+          "冬",
+          "春"
+        ]
+      },
+      "morphology": {
+        "plant_habit": "球根／鳞茎类",
+        "leaf_phylotaxy": "基生",
+        "leaf_shape_simple": "线形",
+        "inflorescence_type": "伞形",
+        "flower_symmetry": "辐射对称",
+        "flower_colors": [
+          "白",
+          "黄"
+        ]
+      },
+      "care": {
+        "light": "散射光",
+        "watering": "保持湿润",
+        "soil": "水培或疏松的沙质壤土",
+        "hardiness_zone": "USDA 8-11",
+        "temperature_note": "水培需低温处理催花",
+        "fertilizer_note": "水培不需施肥，土培可施磷钾肥",
+        "toxicity_note": "鳞茎有毒，切勿误食"
+      },
+      "sources": [
+        {
+          "source_url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:66448-1",
+          "license": "CC BY 4.0",
+          "display_name": "Kew's Plants of the World Online",
+          "verified_by_admin": true
+        }
+      ]
+    }
+  ]
+}

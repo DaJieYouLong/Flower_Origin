@@ -1,0 +1,42 @@
+# Dependencies & build outputs
+node_modules/
+.pnpm-store/
+frontend/.output
+frontend/.data
+frontend/.nuxt
+frontend/.nitro
+frontend/.cache
+frontend/dist
+
+# Local environment (secrets)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Backend: local media & import artifacts (large, not for Git)
+backend/storage/
+backend/scripts/content_import/output/
+
+# Python
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/*.egg-info/
+backend/dist/
+
+# FastAPI Cloud local link (app id / team id)
+backend/.fastapicloud/
+
+# IDE / OS
+.idea/
+.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

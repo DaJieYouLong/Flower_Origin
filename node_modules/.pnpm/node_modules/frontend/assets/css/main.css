@@ -38,15 +38,311 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-surface-base text-ink antialiased;
     /* 纸张纹理占位：与设计稿校准后再调 opacity（UI 文档 §3） */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23666' opacity='0.06'/%3E%3C/svg%3E");
     background-size: 64px 64px;
   }
+}
 
-  a:focus-visible,
-  button:focus-visible {
-    @apply rounded outline outline-2 outline-offset-2 outline-primary;
+/**
+ * 前台按钮 / 卡片 / 筛选 chip — 对齐 docs/UI-基调与技术选型.md §2、§5.2、§7.6
+ * Web Interface Guidelines：min 44px 触控、focus-visible、hover 反馈、避免 transition-all
+ */
+@layer components {
+  .ui-btn {
+    @apply inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .ui-btn-primary {
+    @apply ui-btn bg-primary text-[rgb(40_45_38)] shadow-sm hover:bg-primary/90 active:bg-primary/95;
+  }
+
+  .ui-btn-secondary {
+    @apply ui-btn border border-edge bg-surface-base text-ink hover:border-primary/45 hover:text-primary;
+  }
+
+  .ui-btn-ghost {
+    @apply ui-btn border border-transparent bg-transparent text-ink-muted hover:border-edge hover:bg-surface-elevated hover:text-ink;
+  }
+
+  .ui-btn-sm {
+    @apply min-h-10 px-3 py-2 text-xs;
+  }
+
+  .ui-btn-compare {
+    @apply ui-btn ui-btn-sm w-full sm:w-auto;
+  }
+
+  .ui-btn-compare-on {
+    @apply border-primary bg-primary/15 text-primary hover:bg-primary/20;
+  }
+
+  .ui-btn-compare-off {
+    @apply border-edge bg-surface-base text-ink-muted hover:border-primary/40 hover:bg-primary-muted/20 hover:text-primary;
+  }
+
+  .ui-chip {
+    @apply inline-flex min-h-11 touch-manipulation items-center rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  .ui-chip-on {
+    @apply ui-chip bg-primary text-[rgb(40_45_38)] shadow-sm ring-2 ring-primary/35;
+  }
+
+  .ui-chip-off {
+    @apply ui-chip bg-surface-elevated text-ink-muted ring-1 ring-edge hover:text-primary hover:ring-primary/30;
+  }
+
+  .ui-chip-sm {
+    @apply min-h-10 px-3.5 py-2 text-xs;
+  }
+
+  .ui-chip-sm.ui-chip-on,
+  .ui-chip-sm.ui-chip-off {
+    @apply min-h-10 px-3.5 py-2 text-xs;
+  }
+
+  .ui-card {
+    @apply overflow-hidden rounded-xl border border-edge bg-surface-elevated shadow-sm ring-1 ring-edge/60;
+  }
+
+  .ui-card-body {
+    @apply flex flex-col gap-3 p-4 sm:p-5;
+  }
+
+  .ui-card-body-compact {
+    @apply flex flex-col gap-2 p-3;
+  }
+
+  .ui-card-interactive {
+    @apply ui-card motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-200 hover:-translate-y-0.5 hover:border-primary-muted hover:shadow-md hover:ring-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:hover:translate-y-0;
+  }
+
+  .ui-card-footer {
+    @apply border-t border-edge/80 px-4 py-3 sm:px-5;
+  }
+
+  .ui-tag {
+    @apply inline-flex items-center rounded-full bg-primary-muted/50 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-ink;
+  }
+
+  .catalog-page {
+    @apply space-y-6 pb-12;
+  }
+
+  .entry-page {
+    @apply min-w-0;
+  }
+
+  .entry-tab-panel {
+    @apply w-full rounded-2xl border border-edge bg-white/80 p-5 sm:p-7;
+  }
+
+  .entry-tab-inner {
+    @apply w-full min-w-0 space-y-8;
+  }
+
+  .entry-care-card {
+    @apply rounded-xl border border-edge bg-surface-base/60 p-4 sm:p-5;
+  }
+
+  .catalog-filter-panel {
+    @apply rounded-xl border border-edge bg-surface-elevated/80 p-4 sm:p-5;
+  }
+
+  .catalog-section-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-ink-muted;
+  }
+
+  .entry-action-btn {
+    @apply inline-flex min-h-9 touch-manipulation items-center rounded-md px-2 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-primary-muted/30 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .entry-action-btn-active {
+    @apply text-primary hover:text-primary;
+  }
+
+  .entry-action-btn-muted {
+    @apply text-ink-muted/80 hover:text-ink;
+  }
+
+  .entry-action-sep {
+    @apply select-none px-0.5 text-xs text-ink-muted/40;
+  }
+
+  .entry-action-compare.ui-btn-compare {
+    @apply min-h-9 border-0 bg-transparent px-2 py-1 font-medium shadow-none ring-0 hover:bg-primary-muted/30;
+  }
+
+  .entry-action-compare.ui-btn-compare-on {
+    @apply bg-transparent text-primary hover:bg-primary-muted/35;
+  }
+
+  .entry-action-compare.ui-btn-compare-off {
+    @apply bg-transparent text-ink-muted hover:text-ink;
+  }
+
+  .home-hero-bg {
+    background-color: #fff;
+    background-image: url('/images/flower.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .home-chapter-bg {
+    @apply absolute inset-0 bg-cover bg-center bg-no-repeat;
+    background-color: #fff;
+  }
+
+  .home-glass-scrim {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-color: rgb(255 255 255 / 0.2);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (min-width: 640px) {
+    .home-glass-scrim {
+      background-color: rgb(255 255 255 / 0.16);
+      backdrop-filter: blur(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-glass-scrim {
+      backdrop-filter: none;
+    }
+  }
+
+  .home-glass-scrim-radial {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 90% 75% at 50% 45%,
+      rgb(255 255 255 / 0.42) 0%,
+      rgb(255 255 255 / 0.14) 52%,
+      rgb(255 255 255 / 0.08) 100%
+    );
+  }
+
+  .home-glass-scrim-edge-top {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 20;
+    height: 4rem;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.55), transparent);
+  }
+
+  @media (min-width: 640px) {
+    .home-glass-scrim-edge-top {
+      height: 5rem;
+    }
+  }
+
+  .home-glass-scrim-edge-bottom {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    height: 7rem;
+    background: linear-gradient(
+      to top,
+      rgb(255 255 255 / 0.45) 20%,
+      rgb(255 255 255 / 0.28),
+      transparent
+    );
+  }
+
+  @media (min-width: 640px) {
+    .home-glass-scrim-edge-bottom {
+      height: 9rem;
+    }
+  }
+
+  .home-glass-panel {
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    background-color: rgb(255 255 255 / 0.34);
+    box-shadow:
+      0 8px 32px -8px rgb(62 53 53 / 0.1),
+      0 0 0 1px rgb(var(--color-border-subtle) / 0.18);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/**
+ * 全站页面过渡（Nuxt pageTransition）
+ * 主导航顺序切换：横向滑动；其余：淡入 + 轻微上移
+ */
+.page-fade-enter-active,
+.page-fade-leave-active,
+.page-slide-forward-enter-active,
+.page-slide-forward-leave-active,
+.page-slide-back-enter-active,
+.page-slide-back-leave-active {
+  @apply motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-out;
+}
+
+.page-fade-enter-from,
+.page-fade-leave-to {
+  @apply opacity-0 motion-safe:translate-y-1.5;
+}
+
+.page-fade-enter-to,
+.page-fade-leave-from,
+.page-slide-forward-enter-to,
+.page-slide-forward-leave-from,
+.page-slide-back-enter-to,
+.page-slide-back-leave-from {
+  @apply opacity-100 motion-safe:translate-x-0 motion-safe:translate-y-0;
+}
+
+.page-slide-forward-enter-from {
+  @apply opacity-0 motion-safe:translate-x-4;
+}
+
+.page-slide-forward-leave-to {
+  @apply opacity-0 motion-safe:-translate-x-3;
+}
+
+.page-slide-back-enter-from {
+  @apply opacity-0 motion-safe:-translate-x-4;
+}
+
+.page-slide-back-leave-to {
+  @apply opacity-0 motion-safe:translate-x-3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade-enter-active,
+  .page-fade-leave-active,
+  .page-slide-forward-enter-active,
+  .page-slide-forward-leave-active,
+  .page-slide-back-enter-active,
+  .page-slide-back-leave-active {
+    transition: opacity 120ms ease !important;
+  }
+
+  .page-fade-enter-from,
+  .page-fade-leave-to,
+  .page-slide-forward-enter-from,
+  .page-slide-forward-leave-to,
+  .page-slide-back-enter-from,
+  .page-slide-back-leave-to {
+    transform: none !important;
   }
 }

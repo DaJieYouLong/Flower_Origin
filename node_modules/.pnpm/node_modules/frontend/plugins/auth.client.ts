@@ -1,4 +1,6 @@
-export default defineNuxtPlugin(async () => {
-  const { ensureAuth } = useAuth()
-  await ensureAuth()
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.hook('app:mounted', () => {
+    const { ensureAuth } = useAuth()
+    void ensureAuth()
+  })
 })

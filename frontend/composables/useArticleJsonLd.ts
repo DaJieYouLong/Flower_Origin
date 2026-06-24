@@ -5,7 +5,7 @@ const EDUCATIONAL_DISCLAIMER =
   '本站条目仅供一般花卉科普参考，不构成植保处方或医疗健康建议。'
 
 /**
- * docs/前端-技术实施要点.md §9.3 — 条目 JSON-LD（schema.org Article）。
+ * docs/frontend/前端-技术实施要点.md §9.3 — 条目 JSON-LD（schema.org Article）。
  */
 export function useArticleJsonLd(payload: {
   article: MaybeRefOrGetter<ArticleDetail | null | undefined>

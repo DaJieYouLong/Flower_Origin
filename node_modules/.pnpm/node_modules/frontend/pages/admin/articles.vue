@@ -117,6 +117,24 @@
             >
           </div>
           <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-ink" for="article-class">纲</label>
+            <input
+              id="article-class"
+              v-model.trim="form.class_zh"
+              maxlength="200"
+              class="h-10 rounded-lg border border-edge bg-white/90 px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-ink" for="article-order">目</label>
+            <input
+              id="article-order"
+              v-model.trim="form.order_zh"
+              maxlength="200"
+              class="h-10 rounded-lg border border-edge bg-white/90 px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+          </div>
+          <div class="flex flex-col gap-1">
             <label class="text-xs font-semibold text-ink" for="article-family">科</label>
             <input
               id="article-family"
@@ -206,6 +224,8 @@ const form = reactive({
   title_zh: '',
   body_zh: '',
   summary_zh: '',
+  class_zh: '',
+  order_zh: '',
   family_zh: '',
   genus_zh: '',
   scientific_name: '',
@@ -228,6 +248,8 @@ function resetForm(status: ArticleAdminDetail['status'] = 'published') {
   form.title_zh = ''
   form.body_zh = ''
   form.summary_zh = ''
+  form.class_zh = ''
+  form.order_zh = ''
   form.family_zh = ''
   form.genus_zh = ''
   form.scientific_name = ''
@@ -239,6 +261,8 @@ function fillForm(article: ArticleAdminDetail) {
   form.title_zh = article.title_zh
   form.body_zh = article.body_zh ?? ''
   form.summary_zh = article.summary_zh ?? ''
+  form.class_zh = article.class_zh ?? ''
+  form.order_zh = article.order_zh ?? ''
   form.family_zh = article.family_zh ?? ''
   form.genus_zh = article.genus_zh ?? ''
   form.scientific_name = article.scientific_name ?? ''
@@ -289,6 +313,8 @@ function buildBody() {
     title_zh: form.title_zh,
     body_zh: form.body_zh || null,
     summary_zh: form.summary_zh || null,
+    class_zh: form.class_zh || null,
+    order_zh: form.order_zh || null,
     family_zh: form.family_zh || null,
     genus_zh: form.genus_zh || null,
     scientific_name: form.scientific_name || null,

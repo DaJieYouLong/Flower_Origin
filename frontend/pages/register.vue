@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto mt-14 max-w-md space-y-6">
+  <div class="space-y-6">
     <h1 class="text-3xl font-semibold text-ink">注册</h1>
 
     <div
@@ -68,7 +68,7 @@
       </p>
       <button
         type="submit"
-        class="rounded-xl bg-primary py-3 font-semibold text-[rgb(40_45_38)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        class="ui-btn-primary w-full"
         :disabled="submitting"
       >
         {{ submitting ? '注册中…' : '创建帐户' }}
@@ -84,7 +84,7 @@
 <script setup lang="ts">
 import { getApiErrorMessage } from '~/utils/api-error'
 
-definePageMeta({ middleware: 'guest' })
+definePageMeta({ middleware: 'guest', layout: 'auth' })
 
 const { register } = useAuth()
 

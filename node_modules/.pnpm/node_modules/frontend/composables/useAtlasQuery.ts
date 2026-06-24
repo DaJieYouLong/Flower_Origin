@@ -1,7 +1,13 @@
 import { queryParamList } from '~/constants/atlas-api'
-import { queryParamStr, BLOOM_SEASON_OPTIONS, PLANT_HABIT_FILTER_OPTIONS } from '~/constants/curated-catalog'
+import {
+  DISPLAY_ROLE_FILTER_OPTIONS,
+  LEAF_PERSISTENCE_FILTER_OPTIONS,
+  LEAF_TEXTURE_FILTER_OPTIONS,
+  PLANT_HABIT_FILTER_OPTIONS,
+  queryParamStr,
+} from '~/constants/curated-catalog'
 import type { AtlasListQuery } from '~/types/api'
-import { appendAtlasFilterLocationQuery } from '~/utils/atlasFilterQuery'
+import { appendAtlasFilterLocationQuery, parseAtlasFilterQuery } from '~/utils/atlasFilterQuery'
 
 const DEFAULT_PAGE_SIZE = 20
 
@@ -12,49 +18,36 @@ function parsePositiveInt(raw: string | undefined, fallback: number) {
   return Number.isFinite(n) && n > 0 ? n : fallback
 }
 
+function pickEnum<T extends readonly string[]>(raw: string | undefined, options: T): T[number] | undefined {
+  return raw && (options as readonly string[]).includes(raw) ? raw as T[number] : undefined
+}
+
 export function useAtlasQuery() {
   const route = useRoute()
 
   const page = computed(() => parsePositiveInt(queryParamStr(route.query.page), 1))
   const pageSize = computed(() => parsePositiveInt(queryParamStr(route.query.page_size), DEFAULT_PAGE_SIZE))
+  const atlasFilters = computed(() => parseAtlasFilterQuery(route.query as Record<string, unknown>))
 
-  const bloomSeason = computed(() => {
-    const values = queryParamList(route.query.bloom_season)
-    return values.filter((v): v is (typeof BLOOM_SEASON_OPTIONS)[number] =>
-      (BLOOM_SEASON_OPTIONS as readonly string[]).includes(v),
-    )
-  })
-
-  const plantHabit = computed(() => {
-    const raw = queryParamStr(route.query.plant_habit)
-    return raw && (PLANT_HABIT_FILTER_OPTIONS as readonly string[]).includes(raw)
-      ? raw
-      : undefined
-  })
+  const plantHabit = computed(() => pickEnum(atlasFilters.value.plant_habit, PLANT_HABIT_FILTER_OPTIONS))
+  const leafTexture = computed(() => pickEnum(atlasFilters.value.leaf_texture, LEAF_TEXTURE_FILTER_OPTIONS))
+  const leafPersistence = computed(() => pickEnum(atlasFilters.value.leaf_persistence, LEAF_PERSISTENCE_FILTER_OPTIONS))
 
   const listQuery = computed((): AtlasListQuery => ({
     page: page.value,
     page_size: pageSize.value,
-    ...(bloomSeason.value.length ? { bloom_season: [...bloomSeason.value] } : {}),
-    ...(plantHabit.value ? { plant_habit: plantHabit.value } : {}),
+    ...atlasFilters.value,
   }))
 
-  const hasActiveFilters = computed(() =>
-    bloomSeason.value.length > 0 || !!plantHabit.value,
-  )
+  const hasActiveFilters = computed(() => Object.keys(atlasFilters.value).length > 0)
 
   function buildAtlasLocation(overrides: Partial<AtlasListQuery> = {}) {
-    const merged: AtlasListQuery = {
-      ...listQuery.value,
-      ...overrides,
-    }
+    const merged: AtlasListQuery = { ...listQuery.value, ...overrides, page: overrides.page ?? 1 }
     const query: Record<string, string | string[]> = {}
     if (merged.page > 1)
       query.page = String(merged.page)
     if (merged.page_size !== DEFAULT_PAGE_SIZE)
       query.page_size = String(merged.page_size)
-    if (merged.plant_habit)
-      query.plant_habit = merged.plant_habit
     appendAtlasFilterLocationQuery(query, merged)
     return { path: '/atlas' as const, query }
   }
@@ -62,10 +55,16 @@ export function useAtlasQuery() {
   return {
     page,
     pageSize,
-    bloomSeason,
     plantHabit,
+    leafTexture,
+    leafPersistence,
+    atlasFilters,
     listQuery,
     hasActiveFilters,
     buildAtlasLocation,
+    displayRoleOptions: DISPLAY_ROLE_FILTER_OPTIONS,
+    leafTextureOptions: LEAF_TEXTURE_FILTER_OPTIONS,
+    leafPersistenceOptions: LEAF_PERSISTENCE_FILTER_OPTIONS,
+    plantHabitOptions: PLANT_HABIT_FILTER_OPTIONS,
   }
 }

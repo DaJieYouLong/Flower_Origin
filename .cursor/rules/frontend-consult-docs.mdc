@@ -12,10 +12,10 @@ alwaysApply: false
 在 **`frontend/`** 下做实现前，按任务阅读：
 
 1. `docs/文档索引-V1.md` §2.3  
-2. `docs/前端-路由与页面功能.md`  
-3. `docs/全栈对齐-契约矩阵-V1.md` §4～§5  
-4. `docs/前端-技术实施要点.md`  
-5. `docs/UI-基调与技术选型.md`  
+2. `docs/frontend/前端-路由与页面功能.md`  
+3. `docs/fullstack/全栈对齐-契约矩阵-V1.md` §4～§5  
+4. `docs/frontend/前端-技术实施要点.md`  
+5. `docs/frontend/UI-基调与技术选型.md`  
 6. OpenAPI / `frontend/types/api.generated.ts`
 
 开放式问题：先检索/阅读上述文档再改代码。
