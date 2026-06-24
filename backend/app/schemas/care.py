@@ -13,6 +13,10 @@ class CareSummary(BaseModel):
     temperature_note: str | None = None
     fertilizer_note: str | None = None
     toxicity_note: str | None = None
+    propagation_note: str | None = None
+    distribution_note: str | None = None
+    ventilation_note: str | None = None
+    pest_disease_note: str | None = None
 
     @classmethod
     def from_json(cls, raw: object) -> "CareSummary":

@@ -11,6 +11,10 @@ from app.core.security import (
     normalize_email,
     verify_password,
 )
+from sqlalchemy import delete, update
+
+from app.models.contribution import Contribution, ContributionState
+from app.models.report import Report
 from app.models.user import User, UserRole
 from app.models.user_token import TokenPurpose
 from app.services import mail as mail_service
@@ -182,6 +186,40 @@ async def change_password(
     user.token_version += 1
     await session.commit()
     await session.refresh(user)
+
+
+async def delete_account(
+    session: AsyncSession,
+    *,
+    user: User,
+    password: str,
+) -> None:
+    if user.role == UserRole.admin:
+        raise AuthError("admin_delete_forbidden", status.HTTP_403_FORBIDDEN)
+    if not verify_password(user.password_hash, password):
+        raise AuthError("invalid_credentials", status.HTTP_401_UNAUTHORIZED)
+
+    await session.execute(
+        delete(Contribution).where(
+            Contribution.submitter_id == user.id,
+            Contribution.state.in_(
+                [ContributionState.pending_review, ContributionState.rejected],
+            ),
+        ),
+    )
+    await session.execute(
+        update(Contribution)
+        .where(
+            Contribution.submitter_id == user.id,
+            Contribution.state == ContributionState.approved,
+        )
+        .values(submitter_id=None),
+    )
+    await session.execute(
+        update(Report).where(Report.reporter_id == user.id).values(reporter_id=None),
+    )
+    await session.delete(user)
+    await session.commit()
 
 
 def raise_auth_error(exc: AuthError) -> None:

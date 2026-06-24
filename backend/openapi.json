@@ -278,6 +278,38 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Delete Account",
+        "operationId": "delete_account_api_v1_me_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/me/password": {
@@ -946,6 +978,40 @@
             }
           },
           {
+            "name": "leaf_texture",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Leaf Texture"
+            }
+          },
+          {
+            "name": "leaf_persistence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Leaf Persistence"
+            }
+          },
+          {
             "name": "inflorescence_type",
             "in": "query",
             "required": false,
@@ -997,6 +1063,25 @@
               ],
               "title": "Flower Colors"
             }
+          },
+          {
+            "name": "display_roles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Display Roles"
+            }
           }
         ],
         "responses": {
@@ -1023,13 +1108,330 @@
         }
       }
     },
+    "/api/v1/browse/articles": {
+      "get": {
+        "tags": [
+          "browse"
+        ],
+        "summary": "List Browse Articles",
+        "operationId": "list_browse_articles_api_v1_browse_articles_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "taxon_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Taxon Class"
+            }
+          },
+          {
+            "name": "taxon_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Taxon Order"
+            }
+          },
+          {
+            "name": "family",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Family"
+            }
+          },
+          {
+            "name": "genus",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Genus"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Topic"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_ArticleSummary_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/browse/taxonomy/facets": {
+      "get": {
+        "tags": [
+          "browse"
+        ],
+        "summary": "Get Browse Taxonomy Facets",
+        "operationId": "get_browse_taxonomy_facets_api_v1_browse_taxonomy_facets_get",
+        "parameters": [
+          {
+            "name": "taxon_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Taxon Class"
+            }
+          },
+          {
+            "name": "taxon_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Taxon Order"
+            }
+          },
+          {
+            "name": "family",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Family"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowseTaxonomyFacets"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/articles": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "summary": "List Calendar Articles",
+        "operationId": "list_calendar_articles_api_v1_calendar_articles_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 12,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month"
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 8
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_CalendarArticleSummary_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/articles": {
       "get": {
         "tags": [
           "articles"
         ],
-        "summary": "List Articles",
-        "operationId": "list_articles_api_v1_articles_get",
+        "summary": "[已弃用] 请改用 GET /api/v1/browse/articles",
+        "operationId": "list_articles_deprecated_api_v1_articles_get",
+        "deprecated": true,
         "parameters": [
           {
             "name": "page",
@@ -1259,25 +1661,6 @@
             }
           },
           {
-            "name": "bloom_season",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Bloom Season"
-            }
-          },
-          {
             "name": "plant_habit",
             "in": "query",
             "required": false,
@@ -1292,42 +1675,6 @@
                 }
               ],
               "title": "Plant Habit"
-            }
-          },
-          {
-            "name": "bloom_month_start",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "maximum": 12,
-                  "minimum": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Bloom Month Start"
-            }
-          },
-          {
-            "name": "bloom_month_end",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "maximum": 12,
-                  "minimum": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Bloom Month End"
             }
           },
           {
@@ -1362,6 +1709,40 @@
                 }
               ],
               "title": "Leaf Shape Simple"
+            }
+          },
+          {
+            "name": "leaf_texture",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Leaf Texture"
+            }
+          },
+          {
+            "name": "leaf_persistence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Leaf Persistence"
             }
           },
           {
@@ -1415,6 +1796,25 @@
                 }
               ],
               "title": "Flower Colors"
+            }
+          },
+          {
+            "name": "display_roles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Display Roles"
             }
           }
         ],
@@ -1476,6 +1876,27 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/home/featured": {
+      "get": {
+        "tags": [
+          "home"
+        ],
+        "summary": "首页全屏策展章节（FR-HOME-01）",
+        "operationId": "get_home_featured_api_v1_home_featured_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeFeaturedPublicResponse"
                 }
               }
             }
@@ -1722,6 +2143,107 @@
         }
       }
     },
+    "/api/v1/admin/home/featured": {
+      "get": {
+        "tags": [
+          "admin-home"
+        ],
+        "summary": "Admin 读取首页槽位列表",
+        "operationId": "admin_list_home_featured_api_v1_admin_home_featured_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeFeaturedAdminListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "admin-home"
+        ],
+        "summary": "Admin 整表替换首页槽位",
+        "operationId": "admin_replace_home_featured_api_v1_admin_home_featured_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeFeaturedReplaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeFeaturedAdminListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/home/featured/preview": {
+      "post": {
+        "tags": [
+          "admin-home"
+        ],
+        "summary": "Admin 预览首页槽位（不落库）",
+        "operationId": "admin_preview_home_featured_api_v1_admin_home_featured_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeFeaturedPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeFeaturedPublicResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/articles/{article_id}/images": {
       "post": {
         "tags": [
@@ -1926,6 +2448,33 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/cache/purge-home": {
+      "post": {
+        "tags": [
+          "admin-cache"
+        ],
+        "summary": "请求失效首页缓存（FR-HOME-03）",
+        "operationId": "purge_home_cache_api_v1_admin_cache_purge_home_post",
+        "responses": {
+          "200": {
+            "description": "purge webhook 已调用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurgeArticleResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "purge 未配置（开发默认）"
+          },
+          "502": {
+            "description": "purge webhook 调用失败"
           }
         }
       }
@@ -2627,6 +3176,28 @@
             ],
             "title": "Genus Zh"
           },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
           "scientific_name": {
             "anyOf": [
               {
@@ -2776,6 +3347,30 @@
             ],
             "title": "Genus Zh"
           },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
           "scientific_name": {
             "anyOf": [
               {
@@ -2883,6 +3478,28 @@
             ],
             "title": "Genus Zh"
           },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
           "scientific_name": {
             "anyOf": [
               {
@@ -2907,6 +3524,12 @@
           },
           "care": {
             "$ref": "#/components/schemas/CareSummary"
+          },
+          "phenology": {
+            "$ref": "#/components/schemas/PhenologySummary"
+          },
+          "morphology": {
+            "$ref": "#/components/schemas/MorphologySummary"
           },
           "sources": {
             "items": {
@@ -3389,6 +4012,28 @@
             ],
             "title": "Genus Zh"
           },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -3400,6 +4045,18 @@
             },
             "type": "array",
             "title": "Tags"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url",
+            "description": "封面图 public_url（派生自 is_cover 图鉴图）"
           }
         },
         "type": "object",
@@ -3496,6 +4153,30 @@
               }
             ],
             "title": "Genus Zh"
+          },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
           },
           "scientific_name": {
             "anyOf": [
@@ -3599,6 +4280,28 @@
             ],
             "title": "Genus Zh"
           },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -3616,6 +4319,17 @@
           },
           "morphology": {
             "$ref": "#/components/schemas/MorphologySummary"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url"
           }
         },
         "type": "object",
@@ -3701,6 +4415,17 @@
               }
             ],
             "title": "Article Id"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
           }
         },
         "type": "object",
@@ -3708,6 +4433,146 @@
           "file"
         ],
         "title": "Body_upload_media_api_v1_media_upload_post"
+      },
+      "BrowseTaxonomyFacets": {
+        "properties": {
+          "taxon_class": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Taxon Class"
+          },
+          "taxon_order": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Taxon Order"
+          },
+          "family": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Family"
+          },
+          "genus": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genus"
+          }
+        },
+        "type": "object",
+        "title": "BrowseTaxonomyFacets"
+      },
+      "CalendarArticleSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title_zh": {
+            "type": "string",
+            "title": "Title Zh"
+          },
+          "summary_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Zh"
+          },
+          "family_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Family Zh"
+          },
+          "genus_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genus Zh"
+          },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagSummary"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "phenology": {
+            "$ref": "#/components/schemas/PhenologySummary"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "title_zh",
+          "updated_at"
+        ],
+        "title": "CalendarArticleSummary"
       },
       "CareSummary": {
         "properties": {
@@ -3787,6 +4652,50 @@
               }
             ],
             "title": "Toxicity Note"
+          },
+          "propagation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Propagation Note"
+          },
+          "distribution_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distribution Note"
+          },
+          "ventilation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ventilation Note"
+          },
+          "pest_disease_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pest Disease Note"
           }
         },
         "type": "object",
@@ -4002,6 +4911,25 @@
         ],
         "title": "ContributionSubmitRequest"
       },
+      "DeleteAccountRequest": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "title": "Password"
+          },
+          "confirm": {
+            "type": "boolean",
+            "title": "Confirm",
+            "description": "须为 true 才执行注销"
+          }
+        },
+        "type": "object",
+        "required": [
+          "password",
+          "confirm"
+        ],
+        "title": "DeleteAccountRequest"
+      },
       "FavoriteCreateRequest": {
         "properties": {
           "article_id": {
@@ -4060,6 +4988,544 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HomeFeaturedAdminListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HomeFeaturedSlotAdmin"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "HomeFeaturedAdminListResponse"
+      },
+      "HomeFeaturedPreviewRequest": {
+        "properties": {
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/HomeFeaturedSlotUpsertItem"
+            },
+            "type": "array",
+            "title": "Slots"
+          }
+        },
+        "type": "object",
+        "title": "HomeFeaturedPreviewRequest"
+      },
+      "HomeFeaturedPublicResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HomeFeaturedSlotPublic"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "HomeFeaturedPublicResponse"
+      },
+      "HomeFeaturedReplaceRequest": {
+        "properties": {
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/HomeFeaturedSlotUpsertItem"
+            },
+            "type": "array",
+            "title": "Slots"
+          }
+        },
+        "type": "object",
+        "title": "HomeFeaturedReplaceRequest"
+      },
+      "HomeFeaturedSlotAdmin": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "article_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Article Id"
+          },
+          "article_slug": {
+            "type": "string",
+            "title": "Article Slug"
+          },
+          "article_title_zh": {
+            "type": "string",
+            "title": "Article Title Zh"
+          },
+          "article_status": {
+            "type": "string",
+            "title": "Article Status"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "is_enabled": {
+            "type": "boolean",
+            "title": "Is Enabled"
+          },
+          "display_name_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name Zh"
+          },
+          "epigraph_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epigraph Zh"
+          },
+          "floriography_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Floriography Zh"
+          },
+          "whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whisper Zh"
+          },
+          "persona_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Persona Zh"
+          },
+          "habit_whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Habit Whisper Zh"
+          },
+          "region_whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Whisper Zh"
+          },
+          "cta_label_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cta Label Zh"
+          },
+          "cover_object_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Object Key"
+          },
+          "cover_alt_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Alt Zh"
+          },
+          "cover_fallback_css": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Fallback Css"
+          },
+          "cover_focal_point": {
+            "type": "string",
+            "title": "Cover Focal Point",
+            "default": "center"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "article_id",
+          "article_slug",
+          "article_title_zh",
+          "article_status",
+          "sort_order",
+          "is_enabled",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "HomeFeaturedSlotAdmin"
+      },
+      "HomeFeaturedSlotPublic": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "article_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Article Id"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "display_name_zh": {
+            "type": "string",
+            "title": "Display Name Zh"
+          },
+          "epigraph_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epigraph Zh"
+          },
+          "floriography_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Floriography Zh"
+          },
+          "whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whisper Zh"
+          },
+          "persona_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Persona Zh"
+          },
+          "habit_whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Habit Whisper Zh"
+          },
+          "region_whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Whisper Zh"
+          },
+          "cta_label_zh": {
+            "type": "string",
+            "title": "Cta Label Zh",
+            "default": "阅读条目"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url"
+          },
+          "cover_alt_zh": {
+            "type": "string",
+            "title": "Cover Alt Zh"
+          },
+          "cover_fallback_css": {
+            "type": "string",
+            "title": "Cover Fallback Css",
+            "default": "linear-gradient(165deg, #f6fafc 0%, #eef5f6 42%, #e8f0ec 100%)"
+          },
+          "cover_focal_point": {
+            "type": "string",
+            "title": "Cover Focal Point",
+            "default": "center"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "article_id",
+          "sort_order",
+          "display_name_zh",
+          "cover_alt_zh"
+        ],
+        "title": "HomeFeaturedSlotPublic",
+        "description": "访客首页全屏章节 DTO（字段已 resolve）。"
+      },
+      "HomeFeaturedSlotUpsertItem": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "article_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Article Id"
+          },
+          "sort_order": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sort Order"
+          },
+          "is_enabled": {
+            "type": "boolean",
+            "title": "Is Enabled",
+            "default": true
+          },
+          "display_name_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name Zh"
+          },
+          "epigraph_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epigraph Zh"
+          },
+          "floriography_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Floriography Zh"
+          },
+          "whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 140
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whisper Zh"
+          },
+          "persona_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 320
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Persona Zh"
+          },
+          "habit_whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Habit Whisper Zh"
+          },
+          "region_whisper_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Whisper Zh"
+          },
+          "cta_label_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cta Label Zh"
+          },
+          "cover_object_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Object Key"
+          },
+          "cover_alt_zh": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Alt Zh"
+          },
+          "cover_fallback_css": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Fallback Css"
+          },
+          "cover_focal_point": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Cover Focal Point",
+            "default": "center"
+          }
+        },
+        "type": "object",
+        "required": [
+          "article_id",
+          "sort_order"
+        ],
+        "title": "HomeFeaturedSlotUpsertItem",
+        "description": "Admin PUT /admin/home/featured 单项。"
       },
       "LoginRequest": {
         "properties": {
@@ -4228,6 +5694,28 @@
             ],
             "title": "Leaf Shape Simple"
           },
+          "leaf_texture": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leaf Texture"
+          },
+          "leaf_persistence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leaf Persistence"
+          },
           "inflorescence_type": {
             "anyOf": [
               {
@@ -4256,6 +5744,13 @@
             },
             "type": "array",
             "title": "Flower Colors"
+          },
+          "display_roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Display Roles"
           }
         },
         "type": "object",
@@ -4579,6 +6074,46 @@
         ],
         "title": "PaginatedResponse[AuditLogItem]"
       },
+      "PaginatedResponse_CalendarArticleSummary_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarArticleSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Size"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "total_pages": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "page_size",
+          "total",
+          "total_pages"
+        ],
+        "title": "PaginatedResponse[CalendarArticleSummary]"
+      },
       "PaginatedResponse_FavoriteItem_": {
         "properties": {
           "items": {
@@ -4704,7 +6239,9 @@
           "bloom_month_start": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 12.0,
+                "minimum": 1.0
               },
               {
                 "type": "null"
@@ -4715,7 +6252,9 @@
           "bloom_month_end": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 12.0,
+                "minimum": 1.0
               },
               {
                 "type": "null"
@@ -5046,6 +6585,28 @@
             ],
             "title": "Genus Zh"
           },
+          "class_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Zh"
+          },
+          "order_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Zh"
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -5057,6 +6618,18 @@
             },
             "type": "array",
             "title": "Tags"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url",
+            "description": "封面图 public_url（派生自 is_cover 图鉴图）"
           },
           "match_snippet": {
             "anyOf": [

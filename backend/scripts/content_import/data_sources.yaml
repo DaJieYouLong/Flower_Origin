@@ -1,0 +1,37 @@
+# 与 SRS §8.4 白名单对齐；抓取脚本只使用 allowed_use != deny 的源
+sources:
+  gbif:
+    source_id: gbif
+    display_name: GBIF 全球生物多样性信息设施
+    base_url: https://www.gbif.org/
+    acquisition_hint: 官方 API
+    allowed_use: api_fetch
+    default_license: CC BY 4.0
+  wikipedia_zh:
+    source_id: wikipedia_zh
+    display_name: 中文维基百科
+    base_url: https://zh.wikipedia.org/
+    acquisition_hint: 官方 API
+    allowed_use: api_fetch
+    default_license: CC BY-SA 3.0
+  wikidata:
+    source_id: wikidata
+    display_name: Wikidata
+    base_url: https://www.wikidata.org/
+    acquisition_hint: 官方 API
+    allowed_use: api_fetch
+    default_license: CC0
+  commons:
+    source_id: commons
+    display_name: Wikimedia Commons
+    base_url: https://commons.wikimedia.org/
+    acquisition_hint: 官方 API
+    allowed_use: api_fetch
+    default_license: varies
+  powo:
+    source_id: powo
+    display_name: Plants of the World Online
+    base_url: https://powo.science.kew.org/
+    acquisition_hint: 仅限引用
+    allowed_use: reference_only
+    default_license: CC BY 4.0

@@ -1,3 +1,4 @@
+from app.models.home_featured_slot import HomeFeaturedSlot
 from app.models.article import Article, ArticleStatus, Tag, article_tags
 from app.models.article_image import ArticleImage
 from app.models.audit_log import AuditLog
@@ -23,6 +24,7 @@ __all__ = [
     "ArticleSlugRedirect",
     "ArticleStatus",
     "Favorite",
+    "HomeFeaturedSlot",
     "Note",
     "Tag",
     "User",

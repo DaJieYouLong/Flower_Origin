@@ -62,8 +62,8 @@ def article_to_editable_snapshot(article: Article) -> ArticleEditableSnapshot:
         body_zh=article.body_zh,
         aliases=[row.alias for row in alias_rows],
         care=CareSummary.from_json(article.care),
-        phenology=PhenologySummary.model_validate(article.phenology or {}),
-        morphology=MorphologySummary.model_validate(article.morphology or {}),
+        phenology=PhenologySummary.from_storage(article.phenology if isinstance(article.phenology, dict) else {}),
+        morphology=MorphologySummary.from_storage(article.morphology if isinstance(article.morphology, dict) else {}),
         sources=SourceItem.from_json_list(article.sources),
     )
 
@@ -158,7 +158,7 @@ async def list_admin_contributions(
     stmt = (
         select(Contribution, Article, User)
         .join(Article, Contribution.article_id == Article.id)
-        .join(User, Contribution.submitter_id == User.id)
+        .outerjoin(User, Contribution.submitter_id == User.id)
         .where(*filters)
         .order_by(Contribution.created_at.asc())
         .offset(offset)
@@ -170,7 +170,7 @@ async def list_admin_contributions(
             id=contribution.id,
             article_slug=article.slug,
             article_title_zh=article.title_zh,
-            submitter_email=user.email,
+            submitter_email=user.email if user is not None else "(已注销)",
             state=contribution.state,
             created_at=contribution.created_at,
         )
@@ -200,7 +200,7 @@ async def get_admin_contribution_detail(
         state=contribution.state,
         article_slug=contribution.article.slug,
         article_title_zh=contribution.article.title_zh,
-        submitter_email=contribution.submitter.email,
+        submitter_email=contribution.submitter.email if contribution.submitter is not None else "(已注销)",
         payload=contribution.payload,
         current=article_to_editable_snapshot(contribution.article),
         created_at=contribution.created_at,

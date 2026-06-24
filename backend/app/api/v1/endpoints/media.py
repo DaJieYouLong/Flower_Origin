@@ -17,13 +17,18 @@ router = APIRouter(prefix="/media", tags=["media"])
 async def upload_media(
     file: UploadFile = File(...),
     article_id: UUID | None = Form(default=None),
+    context: str | None = Form(default=None),
     settings: Settings = Depends(get_settings),
     _admin: User = Depends(require_admin),
 ) -> MediaUploadResponse:
+    upload_prefix = None
+    if context == "home":
+        upload_prefix = "home/featured"
     object_key, public_url, mime, checksum = await article_image_service.upload_image(
         settings=settings,
         file=file,
         article_id=article_id,
+        upload_prefix=upload_prefix,
     )
     return MediaUploadResponse(
         object_key=object_key,

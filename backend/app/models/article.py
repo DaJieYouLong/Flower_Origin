@@ -43,6 +43,8 @@ class Article(Base):
     summary_zh: Mapped[str | None] = mapped_column(String(1000), nullable=True)
     family_zh: Mapped[str | None] = mapped_column(String(200), nullable=True)
     genus_zh: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    class_zh: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    order_zh: Mapped[str | None] = mapped_column(String(200), nullable=True)
     scientific_name: Mapped[str | None] = mapped_column(String(500), nullable=True, index=True)
     phenology: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")
     morphology: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")

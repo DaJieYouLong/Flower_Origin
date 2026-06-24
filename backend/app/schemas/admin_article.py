@@ -40,6 +40,10 @@ class ArticleAdminDetail(BaseModel):
 
     genus_zh: str | None = None
 
+    class_zh: str | None = None
+
+    order_zh: str | None = None
+
     scientific_name: str | None = None
 
     care: CareSummary = Field(default_factory=CareSummary)
@@ -82,6 +86,10 @@ class ArticleAdminDetail(BaseModel):
 
             genus_zh=detail.genus_zh,
 
+            class_zh=detail.class_zh,
+
+            order_zh=detail.order_zh,
+
             scientific_name=detail.scientific_name,
 
             care=detail.care,
@@ -116,6 +124,10 @@ class ArticleCreateRequest(BaseModel):
 
     genus_zh: str | None = Field(default=None, max_length=200)
 
+    class_zh: str | None = Field(default=None, max_length=200)
+
+    order_zh: str | None = Field(default=None, max_length=200)
+
     scientific_name: str | None = Field(default=None, max_length=500)
 
     care: CareSummary | None = None
@@ -143,6 +155,10 @@ class ArticleUpdateRequest(BaseModel):
     family_zh: str | None = Field(default=None, max_length=200)
 
     genus_zh: str | None = Field(default=None, max_length=200)
+
+    class_zh: str | None = Field(default=None, max_length=200)
+
+    order_zh: str | None = Field(default=None, max_length=200)
 
     scientific_name: str | None = Field(default=None, max_length=500)
 

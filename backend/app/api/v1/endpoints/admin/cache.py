@@ -60,3 +60,24 @@ async def purge_article_cache(
         status_code=outcome.status_code,
         content=outcome.body.model_dump(mode="json"),
     )
+
+
+@router.post(
+    "/purge-home",
+    response_model=PurgeArticleResponse,
+    summary="请求失效首页缓存（FR-HOME-03）",
+    responses={
+        200: {"description": "purge webhook 已调用"},
+        501: {"description": "purge 未配置（开发默认）"},
+        502: {"description": "purge webhook 调用失败"},
+    },
+)
+async def purge_home_cache(
+    settings: Settings = Depends(get_settings),
+    _admin: User = Depends(require_admin),
+) -> JSONResponse:
+    outcome = await cache_purge_service.purge_home_cache(settings=settings)
+    return JSONResponse(
+        status_code=outcome.status_code,
+        content=outcome.body.model_dump(mode="json"),
+    )

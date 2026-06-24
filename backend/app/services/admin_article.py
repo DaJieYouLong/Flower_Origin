@@ -194,6 +194,10 @@ async def create_article(
 
     genus_zh: str | None = None,
 
+    class_zh: str | None = None,
+
+    order_zh: str | None = None,
+
     scientific_name: str | None = None,
 
     care: CareSummary | None = None,
@@ -225,6 +229,10 @@ async def create_article(
         family_zh=family_zh,
 
         genus_zh=genus_zh,
+
+        class_zh=class_zh,
+
+        order_zh=order_zh,
 
         scientific_name=scientific_name,
 
@@ -287,6 +295,10 @@ async def update_article(
     family_zh: str | None = None,
 
     genus_zh: str | None = None,
+
+    class_zh: str | None = None,
+
+    order_zh: str | None = None,
 
     scientific_name: str | None = None,
 
@@ -351,6 +363,14 @@ async def update_article(
     if genus_zh is not None:
 
         article.genus_zh = genus_zh
+
+    if class_zh is not None:
+
+        article.class_zh = class_zh
+
+    if order_zh is not None:
+
+        article.order_zh = order_zh
 
     if scientific_name is not None:
 

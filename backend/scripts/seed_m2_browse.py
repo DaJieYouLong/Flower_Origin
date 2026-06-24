@@ -12,10 +12,10 @@ from app.models.article_alias import ArticleAlias
 from app.models.article_slug_redirect import ArticleSlugRedirect
 
 TAGS = [
-    {"slug": "aquatic", "name_zh": "水生", "kind": "use", "sort_order": 10},
-    {"slug": "sun-loving", "name_zh": "喜阳", "kind": "use", "sort_order": 20},
-    {"slug": "shade-loving", "name_zh": "耐阴", "kind": "use", "sort_order": 30},
-    {"slug": "cool-climate", "name_zh": "冷凉", "kind": "season", "sort_order": 40},
+    {"slug": "aquatic", "name_zh": "水生", "kind": "topic", "sort_order": 10},
+    {"slug": "sun-loving", "name_zh": "喜阳", "kind": "topic", "sort_order": 20},
+    {"slug": "shade-loving", "name_zh": "耐阴", "kind": "topic", "sort_order": 30},
+    {"slug": "cool-climate", "name_zh": "冷凉", "kind": "topic", "sort_order": 40},
 ]
 
 ARTICLES = [
@@ -23,6 +23,8 @@ ARTICLES = [
         "slug": "demo-lian",
         "title_zh": "莲",
         "summary_zh": "多年生水生植物，夏日大花，在中国文化中象征高洁。",
+        "class_zh": "双子叶植物纲",
+        "order_zh": "睡莲目",
         "family_zh": "睡莲科",
         "genus_zh": "莲属",
         "scientific_name": "Nelumbo nucifera",
@@ -34,6 +36,9 @@ ARTICLES = [
         "morphology": {
             "plant_habit": "水生",
             "leaf_phylotaxy": "互生",
+            "leaf_texture": "蜡质",
+            "leaf_persistence": "落叶",
+            "display_roles": ["观花"],
             "inflorescence_type": "单生",
             "flower_symmetry": "辐射对称",
             "flower_colors": ["粉", "白"],
@@ -67,13 +72,21 @@ ARTICLES = [
         "slug": "demo-chrysanthemum",
         "title_zh": "菊",
         "summary_zh": "秋季代表花卉之一，品种繁多，适合庭院与切花。",
+        "class_zh": "双子叶植物纲",
+        "order_zh": "菊目",
         "family_zh": "菊科",
         "genus_zh": "菊属",
         "scientific_name": "Chrysanthemum × morifolium",
         "body_zh": "M2 示例条目：菊。正文待编辑完善。",
         "tag_slugs": ["sun-loving"],
         "phenology": {"bloom_month_start": 9, "bloom_month_end": 11, "bloom_season_tags": ["秋"]},
-        "morphology": {"plant_habit": "草本", "flower_colors": ["黄", "白", "紫"]},
+        "morphology": {
+            "plant_habit": "草本",
+            "leaf_texture": "纸质",
+            "leaf_persistence": "落叶",
+            "display_roles": ["观花"],
+            "flower_colors": ["黄", "白", "紫"],
+        },
         "care": {
             "light": "全日照",
             "watering": "见干见湿",
@@ -86,13 +99,21 @@ ARTICLES = [
         "slug": "demo-hosta",
         "title_zh": "玉簪",
         "summary_zh": "耐阴宿根草本，叶面美观，适合北向或林下栽培。",
+        "class_zh": "单子叶植物纲",
+        "order_zh": "天门冬目",
         "family_zh": "天门冬科",
         "genus_zh": "玉簪属",
         "scientific_name": "Hosta plantaginea",
         "body_zh": "M2 示例条目：玉簪。正文待编辑完善。",
         "tag_slugs": ["shade-loving", "cool-climate"],
         "phenology": {"bloom_month_start": 6, "bloom_month_end": 8, "bloom_season_tags": ["夏"]},
-        "morphology": {"plant_habit": "宿根草本", "flower_colors": ["白", "紫"]},
+        "morphology": {
+            "plant_habit": "宿根草本",
+            "leaf_texture": "纸质",
+            "leaf_persistence": "落叶",
+            "display_roles": ["观叶", "观花"],
+            "flower_colors": ["白", "紫"],
+        },
         "care": {
             "light": "耐阴",
             "watering": "保持土壤微润",
@@ -104,13 +125,21 @@ ARTICLES = [
         "slug": "demo-mint",
         "title_zh": "薄荷",
         "summary_zh": "常见芳香草本，易繁殖，适合盆栽与料理点缀。",
+        "class_zh": "双子叶植物纲",
+        "order_zh": "唇形目",
         "family_zh": "唇形科",
         "genus_zh": "薄荷属",
         "scientific_name": "Mentha haplocalyx",
         "body_zh": "M2 示例条目：薄荷。正文待编辑完善。",
         "tag_slugs": ["sun-loving"],
         "phenology": {"bloom_month_start": 5, "bloom_month_end": 10, "bloom_season_tags": ["夏", "秋"]},
-        "morphology": {"plant_habit": "草本", "flower_colors": ["紫"]},
+        "morphology": {
+            "plant_habit": "草本",
+            "leaf_texture": "纸质",
+            "leaf_persistence": "落叶",
+            "display_roles": ["芳香", "观叶"],
+            "flower_colors": ["紫"],
+        },
         "care": {
             "light": "半日照",
             "watering": "保持湿润",
@@ -196,6 +225,8 @@ async def seed() -> None:
                     status=ArticleStatus.published,
                     body_zh=spec.get("body_zh"),
                     summary_zh=spec["summary_zh"],
+                    class_zh=spec.get("class_zh"),
+                    order_zh=spec.get("order_zh"),
                     family_zh=spec["family_zh"],
                     genus_zh=spec["genus_zh"],
                     scientific_name=spec.get("scientific_name"),
@@ -205,6 +236,8 @@ async def seed() -> None:
                 print(f"seeded article slug={article.slug!r}")
             else:
                 article.summary_zh = spec["summary_zh"]
+                article.class_zh = spec.get("class_zh")
+                article.order_zh = spec.get("order_zh")
                 article.family_zh = spec["family_zh"]
                 article.genus_zh = spec["genus_zh"]
                 if spec.get("scientific_name"):

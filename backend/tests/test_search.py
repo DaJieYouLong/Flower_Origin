@@ -118,9 +118,12 @@ def test_has_structured_filters_includes_atlas_fields():
         bloom_month_end=None,
         leaf_phylotaxy=None,
         leaf_shape_simple=None,
+        leaf_texture=None,
+        leaf_persistence=None,
         inflorescence_type=None,
         flower_symmetry=None,
         flower_colors=None,
+        display_roles=None,
     )
 
 

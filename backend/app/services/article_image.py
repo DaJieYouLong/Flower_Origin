@@ -40,6 +40,7 @@ async def upload_image(
     settings: Settings,
     file: UploadFile,
     article_id: UUID | None = None,
+    upload_prefix: str | None = None,
 ) -> tuple[str, str, str, str | None]:
     data = await file.read()
     if not data:
@@ -53,7 +54,12 @@ async def upload_image(
 
     ext = _extension_for_mime(mime)
     image_id = uuid.uuid4()
-    prefix = f"articles/{article_id}" if article_id else "uploads"
+    if upload_prefix:
+        prefix = upload_prefix.strip().strip("/")
+    elif article_id:
+        prefix = f"articles/{article_id}"
+    else:
+        prefix = "uploads"
     object_key = str(PurePosixPath(prefix) / f"{image_id}.{ext}")
 
     storage = get_storage_backend(settings)

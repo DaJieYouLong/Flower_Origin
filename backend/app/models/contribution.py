@@ -35,10 +35,10 @@ class Contribution(Base):
         ForeignKey("articles.id", ondelete="RESTRICT"),
         nullable=False,
     )
-    submitter_id: Mapped[uuid.UUID] = mapped_column(
+    submitter_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="RESTRICT"),
-        nullable=False,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
     )
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
     state: Mapped[ContributionState] = mapped_column(
@@ -60,5 +60,5 @@ class Contribution(Base):
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     article: Mapped[Article] = relationship()
-    submitter: Mapped[User] = relationship(foreign_keys=[submitter_id])
+    submitter: Mapped[User | None] = relationship(foreign_keys=[submitter_id])
     reviewer: Mapped[User | None] = relationship(foreign_keys=[reviewer_id])

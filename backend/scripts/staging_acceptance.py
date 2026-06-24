@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Staging 全链路验收（API 自动化）。
 
-对应 docs/staging-联调指南-V1.md §4 与 M4-验收抽检清单 §1。
+对应 docs/ops/staging-联调指南-V1.md §4 与 M4-验收抽检清单 §1。
 需已启动：Postgres、uvicorn (8000)、pnpm dev (3000)。
 
 用法：

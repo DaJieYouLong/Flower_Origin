@@ -5,21 +5,15 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.article import PaginatedResponse, TagSummary
+from app.schemas.botanical_summary import MorphologySummary, PhenologySummary
+from app.services.article_cover import resolve_article_cover_url
 
-
-class PhenologySummary(BaseModel):
-    bloom_month_start: int | None = None
-    bloom_month_end: int | None = None
-    bloom_season_tags: list[str] = Field(default_factory=list)
-
-
-class MorphologySummary(BaseModel):
-    plant_habit: str | None = None
-    leaf_phylotaxy: str | None = None
-    leaf_shape_simple: str | None = None
-    inflorescence_type: str | None = None
-    flower_symmetry: str | None = None
-    flower_colors: list[str] = Field(default_factory=list)
+__all__ = [
+    "AtlasArticleListResponse",
+    "AtlasArticleSummary",
+    "MorphologySummary",
+    "PhenologySummary",
+]
 
 
 class AtlasArticleSummary(BaseModel):
@@ -33,10 +27,13 @@ class AtlasArticleSummary(BaseModel):
     summary_zh: str | None = None
     family_zh: str | None = None
     genus_zh: str | None = None
+    class_zh: str | None = None
+    order_zh: str | None = None
     updated_at: datetime
     tags: list[TagSummary] = Field(default_factory=list)
     phenology: PhenologySummary = Field(default_factory=PhenologySummary)
     morphology: MorphologySummary = Field(default_factory=MorphologySummary)
+    cover_url: str | None = None
 
     @classmethod
     def from_article(cls, article: Any) -> "AtlasArticleSummary":
@@ -49,10 +46,13 @@ class AtlasArticleSummary(BaseModel):
             summary_zh=article.summary_zh,
             family_zh=article.family_zh,
             genus_zh=article.genus_zh,
+            class_zh=getattr(article, "class_zh", None),
+            order_zh=getattr(article, "order_zh", None),
             updated_at=article.updated_at,
             tags=[TagSummary.model_validate(t) for t in article.tags],
-            phenology=PhenologySummary.model_validate(phenology_raw),
-            morphology=MorphologySummary.model_validate(morphology_raw),
+            phenology=PhenologySummary.from_storage(phenology_raw),
+            morphology=MorphologySummary.from_storage(morphology_raw),
+            cover_url=resolve_article_cover_url(article),
         )
 
 

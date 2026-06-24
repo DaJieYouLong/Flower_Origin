@@ -29,5 +29,10 @@ class ChangePasswordRequest(BaseModel):
     new_password: str = Field(min_length=8)
 
 
+class DeleteAccountRequest(BaseModel):
+    password: str
+    confirm: bool = Field(description="须为 true 才执行注销")
+
+
 class MessageResponse(BaseModel):
     message: str

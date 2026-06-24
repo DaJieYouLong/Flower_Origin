@@ -5,7 +5,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.contribution import ContributionState
-from app.schemas.atlas import MorphologySummary, PhenologySummary
+from app.schemas.botanical_summary import MorphologySummary, PhenologySummary
 from app.schemas.care import CareSummary
 from app.schemas.sources import SourceItem
 

@@ -6,7 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.article import Article, ArticleStatus, Tag
 from app.models.article_alias import ArticleAlias
-from app.services.atlas import build_phenology_morphology_filters
+from app.services.catalog_filters import build_phenology_morphology_filters
 
 SearchSort = Literal["relevance", "updated_at"]
 
@@ -36,17 +36,28 @@ def _has_structured_filters(
     bloom_month_end: int | None,
     leaf_phylotaxy: str | None,
     leaf_shape_simple: str | None,
+    leaf_texture: str | None,
+    leaf_persistence: str | None,
     inflorescence_type: str | None,
     flower_symmetry: str | None,
     flower_colors: list[str] | None,
+    display_roles: list[str] | None,
 ) -> bool:
     if tag or family or genus:
         return True
-    if plant_habit or leaf_phylotaxy or leaf_shape_simple or inflorescence_type or flower_symmetry:
+    if (
+        plant_habit
+        or leaf_phylotaxy
+        or leaf_shape_simple
+        or leaf_texture
+        or leaf_persistence
+        or inflorescence_type
+        or flower_symmetry
+    ):
         return True
     if bloom_month_start is not None or bloom_month_end is not None:
         return True
-    if bloom_season or flower_colors:
+    if bloom_season or flower_colors or display_roles:
         return True
     return False
 
@@ -112,9 +123,12 @@ async def search_articles(
     bloom_month_end: int | None = None,
     leaf_phylotaxy: str | None = None,
     leaf_shape_simple: str | None = None,
+    leaf_texture: str | None = None,
+    leaf_persistence: str | None = None,
     inflorescence_type: str | None = None,
     flower_symmetry: str | None = None,
     flower_colors: list[str] | None = None,
+    display_roles: list[str] | None = None,
 ) -> tuple[list[tuple[Article, str | None]], int, list[str]]:
     query = _normalize_query(q)
     suggestions: list[str] = []
@@ -129,9 +143,12 @@ async def search_articles(
         bloom_month_end=bloom_month_end,
         leaf_phylotaxy=leaf_phylotaxy,
         leaf_shape_simple=leaf_shape_simple,
+        leaf_texture=leaf_texture,
+        leaf_persistence=leaf_persistence,
         inflorescence_type=inflorescence_type,
         flower_symmetry=flower_symmetry,
         flower_colors=flower_colors,
+        display_roles=display_roles,
     )
 
     if not query and not structured:
@@ -152,16 +169,19 @@ async def search_articles(
             bloom_month_end=bloom_month_end,
             leaf_phylotaxy=leaf_phylotaxy,
             leaf_shape_simple=leaf_shape_simple,
+            leaf_texture=leaf_texture,
+            leaf_persistence=leaf_persistence,
             inflorescence_type=inflorescence_type,
             flower_symmetry=flower_symmetry,
             flower_colors=flower_colors,
+            display_roles=display_roles,
         )
     )
     if query:
         filters.extend(_text_match_filters(query))
 
     count_stmt = select(func.count(func.distinct(Article.id))).select_from(Article)
-    list_stmt = select(Article).options(selectinload(Article.tags))
+    list_stmt = select(Article).options(selectinload(Article.tags), selectinload(Article.images))
     if tag:
         count_stmt = count_stmt.join(Article.tags)
         list_stmt = list_stmt.join(Article.tags)

@@ -27,9 +27,12 @@ async def search(
     bloom_month_end: Annotated[int | None, Query(ge=1, le=12)] = None,
     leaf_phylotaxy: Annotated[str | None, Query(max_length=64)] = None,
     leaf_shape_simple: Annotated[str | None, Query(max_length=64)] = None,
+    leaf_texture: Annotated[str | None, Query(max_length=64)] = None,
+    leaf_persistence: Annotated[str | None, Query(max_length=64)] = None,
     inflorescence_type: Annotated[str | None, Query(max_length=64)] = None,
     flower_symmetry: Annotated[str | None, Query(max_length=64)] = None,
     flower_colors: Annotated[list[str] | None, Query()] = None,
+    display_roles: Annotated[list[str] | None, Query()] = None,
 ) -> SearchResponse:
     rows, total, suggestions = await search_service.search_articles(
         db,
@@ -46,13 +49,16 @@ async def search(
         bloom_month_end=bloom_month_end,
         leaf_phylotaxy=leaf_phylotaxy,
         leaf_shape_simple=leaf_shape_simple,
+        leaf_texture=leaf_texture,
+        leaf_persistence=leaf_persistence,
         inflorescence_type=inflorescence_type,
         flower_symmetry=flower_symmetry,
         flower_colors=flower_colors,
+        display_roles=display_roles,
     )
     items = [
         SearchResultItem(
-            **ArticleSummary.model_validate(article).model_dump(),
+            **ArticleSummary.from_article(article).model_dump(),
             match_snippet=snippet,
         )
         for article, snippet in rows

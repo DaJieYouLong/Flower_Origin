@@ -2,7 +2,7 @@
 
 FastAPI + PostgreSQL 16（Async SQLAlchemy 2 + Alembic）。
 
-详见 **[CONTRIBUTING_BACKEND.md](../CONTRIBUTING_BACKEND.md)** 与 `docs/后端-技术设计说明-V1.md`。
+详见 **[CONTRIBUTING_BACKEND.md](../CONTRIBUTING_BACKEND.md)** 与 `docs/backend/后端-技术设计说明-V1.md`。
 
 ## M0 已交付
 
@@ -86,6 +86,19 @@ OpenAPI：<http://127.0.0.1:8000/docs>
 
 ```powershell
 pytest
+```
+
+## 内容与图鉴批量导入
+
+`scripts/content_import/` 提供 GBIF / 维基等多源抓取与入库（100 种种子 + 图鉴多图）。维护命令见 **[docs/ops/内容抓取与导入规划-V1.md](../docs/ops/内容抓取与导入规划-V1.md) §8** 或 [CONTRIBUTING_BACKEND §12](../CONTRIBUTING_BACKEND.md)。
+
+```powershell
+cd backend
+uv run python -m scripts.content_import.pipeline
+uv run python -m scripts.content_import.import_to_db --status published --download-images
+uv run python -m scripts.content_import.fetch_gallery --size 6
+uv run python -m scripts.content_import.sync_gallery_to_db --min-images 6
+uv run python -m scripts.content_import.audit_images
 ```
 
 ## 目录结构

@@ -1,0 +1,604 @@
+{
+  "species": [
+    {
+      "slug": "lian",
+      "title_zh": "莲",
+      "scientific_name": "Nelumbo nucifera",
+      "wikipedia_zh": "莲"
+    },
+    {
+      "slug": "meihua",
+      "title_zh": "梅花",
+      "scientific_name": "Prunus mume",
+      "wikipedia_zh": "梅花"
+    },
+    {
+      "slug": "yueji",
+      "title_zh": "月季",
+      "scientific_name": "Rosa chinensis",
+      "wikipedia_zh": "月季"
+    },
+    {
+      "slug": "mudan",
+      "title_zh": "牡丹",
+      "scientific_name": "Paeonia suffruticosa",
+      "wikipedia_zh": "牡丹"
+    },
+    {
+      "slug": "shuixian",
+      "title_zh": "水仙",
+      "scientific_name": "Narcissus tazetta",
+      "wikipedia_zh": "水仙"
+    },
+    {
+      "slug": "juhua",
+      "title_zh": "菊花",
+      "scientific_name": "Chrysanthemum morifolium",
+      "wikipedia_zh": "菊花"
+    },
+    {
+      "slug": "lanhua",
+      "title_zh": "兰花",
+      "scientific_name": "Cymbidium ensifolium",
+      "wikipedia_zh": "兰花"
+    },
+    {
+      "slug": "guihua",
+      "title_zh": "桂花",
+      "scientific_name": "Osmanthus fragrans",
+      "wikipedia_zh": "桂花"
+    },
+    {
+      "slug": "baihe",
+      "title_zh": "百合",
+      "scientific_name": "Lilium brownii",
+      "wikipedia_zh": "百合"
+    },
+    {
+      "slug": "yujinxiang",
+      "title_zh": "郁金香",
+      "scientific_name": "Tulipa gesneriana",
+      "wikipedia_zh": "郁金香"
+    },
+    {
+      "slug": "shizixian",
+      "title_zh": "君子兰",
+      "scientific_name": "Clivia miniata",
+      "wikipedia_zh": "君子兰"
+    },
+    {
+      "slug": "tangchangpu",
+      "title_zh": "唐菖蒲",
+      "scientific_name": "Gladiolus gandavensis",
+      "wikipedia_zh": "唐菖蒲"
+    },
+    {
+      "slug": "xianrenqiu",
+      "title_zh": "仙人球",
+      "scientific_name": "Echinopsis tubiflora",
+      "wikipedia_zh": "仙人球"
+    },
+    {
+      "slug": "diaolan",
+      "title_zh": "吊兰",
+      "scientific_name": "Chlorophytum comosum",
+      "wikipedia_zh": "吊兰"
+    },
+    {
+      "slug": "fugui",
+      "title_zh": "富贵竹",
+      "scientific_name": "Dracaena sanderiana",
+      "wikipedia_zh": "富贵竹"
+    },
+    {
+      "slug": "wannianqing",
+      "title_zh": "万年青",
+      "scientific_name": "Rohdea japonica",
+      "wikipedia_zh": "万年青"
+    },
+    {
+      "slug": "huangyang",
+      "title_zh": "黄杨",
+      "scientific_name": "Buxus sinica",
+      "wikipedia_zh": "黄杨"
+    },
+    {
+      "slug": "yingchun",
+      "title_zh": "迎春花",
+      "scientific_name": "Jasminum nudiflorum",
+      "wikipedia_zh": "迎春花"
+    },
+    {
+      "slug": "jinque",
+      "title_zh": "金雀花",
+      "scientific_name": "Caragana sinica",
+      "wikipedia_zh": "金雀花"
+    },
+    {
+      "slug": "mantuoluo",
+      "title_zh": "曼陀罗",
+      "scientific_name": "Datura stramonium",
+      "wikipedia_zh": "曼陀罗"
+    },
+    {
+      "slug": "diyu",
+      "title_zh": "地榆",
+      "scientific_name": "Sanguisorba officinalis",
+      "wikipedia_zh": "地榆"
+    },
+    {
+      "slug": "xuanfuhua",
+      "title_zh": "旋覆花",
+      "scientific_name": "Inula japonica",
+      "wikipedia_zh": "旋覆花"
+    },
+    {
+      "slug": "lvluo",
+      "title_zh": "绿萝",
+      "scientific_name": "Epipremnum aureum",
+      "wikipedia_zh": "绿萝"
+    },
+    {
+      "slug": "hehuan",
+      "title_zh": "合欢",
+      "scientific_name": "Albizia julibrissin",
+      "wikipedia_zh": "合欢"
+    },
+    {
+      "slug": "zijing",
+      "title_zh": "紫荆",
+      "scientific_name": "Cercis chinensis",
+      "wikipedia_zh": "紫荆"
+    },
+    {
+      "slug": "ditang",
+      "title_zh": "棣棠",
+      "scientific_name": "Kerria japonica",
+      "wikipedia_zh": "棣棠"
+    },
+    {
+      "slug": "kongquecao",
+      "title_zh": "孔雀草",
+      "scientific_name": "Tagetes patula",
+      "wikipedia_zh": "孔雀草"
+    },
+    {
+      "slug": "shukui",
+      "title_zh": "蜀葵",
+      "scientific_name": "Alcea rosea",
+      "wikipedia_zh": "蜀葵"
+    },
+    {
+      "slug": "yumeiren",
+      "title_zh": "虞美人",
+      "scientific_name": "Papaver rhoeas",
+      "wikipedia_zh": "虞美人"
+    },
+    {
+      "slug": "baitouweng",
+      "title_zh": "白头翁",
+      "scientific_name": "Pulsatilla chinensis",
+      "wikipedia_zh": "白头翁"
+    },
+    {
+      "slug": "zhizihua",
+      "title_zh": "栀子花",
+      "scientific_name": "Gardenia jasminoides",
+      "wikipedia_zh": "栀子花"
+    },
+    {
+      "slug": "huaishu",
+      "title_zh": "槐树",
+      "scientific_name": "Styphnolobium japonicum",
+      "wikipedia_zh": "槐树"
+    },
+    {
+      "slug": "zijingteng",
+      "title_zh": "紫藤",
+      "scientific_name": "Wisteria sinensis",
+      "wikipedia_zh": "紫藤"
+    },
+    {
+      "slug": "yinghua",
+      "title_zh": "樱花",
+      "scientific_name": "Prunus serrulata",
+      "wikipedia_zh": "樱花"
+    },
+    {
+      "slug": "yuegui",
+      "title_zh": "月桂",
+      "scientific_name": "Laurus nobilis",
+      "wikipedia_zh": "月桂"
+    },
+    {
+      "slug": "fengxinzi",
+      "title_zh": "风信子",
+      "scientific_name": "Hyacinthus orientalis",
+      "wikipedia_zh": "风信子"
+    },
+    {
+      "slug": "meirenjiao",
+      "title_zh": "美人蕉",
+      "scientific_name": "Canna indica",
+      "wikipedia_zh": "美人蕉"
+    },
+    {
+      "slug": "shuilian",
+      "title_zh": "睡莲",
+      "scientific_name": "Nymphaea tetragona",
+      "wikipedia_zh": "睡莲"
+    },
+    {
+      "slug": "guibeizhu",
+      "title_zh": "龟背竹",
+      "scientific_name": "Monstera deliciosa",
+      "wikipedia_zh": "龟背竹"
+    },
+    {
+      "slug": "wenxinlan",
+      "title_zh": "文心兰",
+      "scientific_name": "Oncidium flexuosum",
+      "wikipedia_zh": "文心兰"
+    },
+    {
+      "slug": "baiyulan",
+      "title_zh": "白玉兰",
+      "scientific_name": "Magnolia denudata",
+      "wikipedia_zh": "白玉兰"
+    },
+    {
+      "slug": "jixiangcao",
+      "title_zh": "吉祥草",
+      "scientific_name": "Reineckea carnea",
+      "wikipedia_zh": "吉祥草"
+    },
+    {
+      "slug": "bajiaojin",
+      "title_zh": "八角金盘",
+      "scientific_name": "Fatsia japonica",
+      "wikipedia_zh": "八角金盘"
+    },
+    {
+      "slug": "fenglingcao",
+      "title_zh": "风铃草",
+      "scientific_name": "Campanula medium",
+      "wikipedia_zh": "风铃草"
+    },
+    {
+      "slug": "zizhumei",
+      "title_zh": "紫竹梅",
+      "scientific_name": "Tradescantia pallida",
+      "wikipedia_zh": "紫竹梅"
+    },
+    {
+      "slug": "mayingdan",
+      "title_zh": "马缨丹",
+      "scientific_name": "Lantana camara",
+      "wikipedia_zh": "马缨丹"
+    },
+    {
+      "slug": "yiyelan",
+      "title_zh": "一叶兰",
+      "scientific_name": "Aspidistra elatior",
+      "wikipedia_zh": "一叶兰"
+    },
+    {
+      "slug": "kangnaixin",
+      "title_zh": "康乃馨",
+      "scientific_name": "Dianthus caryophyllus",
+      "wikipedia_zh": "康乃馨"
+    },
+    {
+      "slug": "matilian",
+      "title_zh": "马蹄莲",
+      "scientific_name": "Zantedeschia aethiopica",
+      "wikipedia_zh": "马蹄莲"
+    },
+    {
+      "slug": "aiqianniu",
+      "title_zh": "矮牵牛",
+      "scientific_name": "Petunia hybrida",
+      "wikipedia_zh": "矮牵牛"
+    },
+    {
+      "slug": "wanshouju",
+      "title_zh": "万寿菊",
+      "scientific_name": "Tagetes erecta",
+      "wikipedia_zh": "万寿菊"
+    },
+    {
+      "slug": "tianzhukui",
+      "title_zh": "天竺葵",
+      "scientific_name": "Pelargonium hortorum",
+      "wikipedia_zh": "天竺葵"
+    },
+    {
+      "slug": "chuju",
+      "title_zh": "雏菊",
+      "scientific_name": "Bellis perennis",
+      "wikipedia_zh": "雏菊"
+    },
+    {
+      "slug": "shizhu",
+      "title_zh": "石竹",
+      "scientific_name": "Dianthus chinensis",
+      "wikipedia_zh": "石竹"
+    },
+    {
+      "slug": "wuwangwo",
+      "title_zh": "勿忘我",
+      "scientific_name": "Myosotis sylvatica",
+      "wikipedia_zh": "勿忘我"
+    },
+    {
+      "slug": "ziluolan",
+      "title_zh": "紫罗兰",
+      "scientific_name": "Viola odorata",
+      "wikipedia_zh": "紫罗兰"
+    },
+    {
+      "slug": "sansejin",
+      "title_zh": "三色堇",
+      "scientific_name": "Viola tricolor",
+      "wikipedia_zh": "三色堇"
+    },
+    {
+      "slug": "qianniuhua",
+      "title_zh": "牵牛花",
+      "scientific_name": "Ipomoea nil",
+      "wikipedia_zh": "牵牛花"
+    },
+    {
+      "slug": "lingxiao",
+      "title_zh": "凌霄",
+      "scientific_name": "Campsis grandiflora",
+      "wikipedia_zh": "凌霄"
+    },
+    {
+      "slug": "mujin",
+      "title_zh": "木槿",
+      "scientific_name": "Hibiscus syriacus",
+      "wikipedia_zh": "木槿"
+    },
+    {
+      "slug": "mufurong",
+      "title_zh": "木芙蓉",
+      "scientific_name": "Hibiscus mutabilis",
+      "wikipedia_zh": "木芙蓉"
+    },
+    {
+      "slug": "ziwei",
+      "title_zh": "紫薇",
+      "scientific_name": "Lagerstroemia indica",
+      "wikipedia_zh": "紫薇"
+    },
+    {
+      "slug": "shiliu",
+      "title_zh": "石榴",
+      "scientific_name": "Punica granatum",
+      "wikipedia_zh": "石榴"
+    },
+    {
+      "slug": "tiexianlian",
+      "title_zh": "铁线莲",
+      "scientific_name": "Clematis florida",
+      "wikipedia_zh": "铁线莲"
+    },
+    {
+      "slug": "shaoyao",
+      "title_zh": "芍药",
+      "scientific_name": "Paeonia lactiflora",
+      "wikipedia_zh": "芍药"
+    },
+    {
+      "slug": "lianqiao",
+      "title_zh": "连翘",
+      "scientific_name": "Forsythia suspensa",
+      "wikipedia_zh": "连翘"
+    },
+    {
+      "slug": "jindaihua",
+      "title_zh": "锦带花",
+      "scientific_name": "Weigela florida",
+      "wikipedia_zh": "锦带花"
+    },
+    {
+      "slug": "muxiang",
+      "title_zh": "木香",
+      "scientific_name": "Rosa banksiae",
+      "wikipedia_zh": "木香"
+    },
+    {
+      "slug": "qiangwei",
+      "title_zh": "蔷薇",
+      "scientific_name": "Rosa multiflora",
+      "wikipedia_zh": "蔷薇"
+    },
+    {
+      "slug": "haitang",
+      "title_zh": "海棠",
+      "scientific_name": "Malus spectabilis",
+      "wikipedia_zh": "海棠"
+    },
+    {
+      "slug": "taohua",
+      "title_zh": "桃花",
+      "scientific_name": "Prunus persica",
+      "wikipedia_zh": "桃花"
+    },
+    {
+      "slug": "lihua",
+      "title_zh": "梨花",
+      "scientific_name": "Pyrus bretschneideri",
+      "wikipedia_zh": "梨花"
+    },
+    {
+      "slug": "xinghua",
+      "title_zh": "杏花",
+      "scientific_name": "Prunus armeniaca",
+      "wikipedia_zh": "杏"
+    },
+    {
+      "slug": "jiexiang",
+      "title_zh": "结香",
+      "scientific_name": "Edgeworthia chrysantha",
+      "wikipedia_zh": "结香"
+    },
+    {
+      "slug": "ruixiang",
+      "title_zh": "瑞香",
+      "scientific_name": "Daphne odora",
+      "wikipedia_zh": "瑞香"
+    },
+    {
+      "slug": "hanxiao",
+      "title_zh": "含笑",
+      "scientific_name": "Michelia figo",
+      "wikipedia_zh": "含笑"
+    },
+    {
+      "slug": "moli",
+      "title_zh": "茉莉",
+      "scientific_name": "Jasminum sambac",
+      "wikipedia_zh": "茉莉"
+    },
+    {
+      "slug": "jinyinhua",
+      "title_zh": "金银花",
+      "scientific_name": "Lonicera japonica",
+      "wikipedia_zh": "金银花"
+    },
+    {
+      "slug": "sanjiaomei",
+      "title_zh": "三角梅",
+      "scientific_name": "Bougainvillea glabra",
+      "wikipedia_zh": "三角梅"
+    },
+    {
+      "slug": "longdan",
+      "title_zh": "龙胆",
+      "scientific_name": "Gentiana scabra",
+      "wikipedia_zh": "龙胆"
+    },
+    {
+      "slug": "jiegeng",
+      "title_zh": "桔梗",
+      "scientific_name": "Platycodon grandiflorus",
+      "wikipedia_zh": "桔梗"
+    },
+    {
+      "slug": "feiyancao",
+      "title_zh": "飞燕草",
+      "scientific_name": "Consolida ajacis",
+      "wikipedia_zh": "飞燕草"
+    },
+    {
+      "slug": "zimoli",
+      "title_zh": "紫茉莉",
+      "scientific_name": "Mirabilis jalapa",
+      "wikipedia_zh": "紫茉莉"
+    },
+    {
+      "slug": "wanxiangyu",
+      "title_zh": "晚香玉",
+      "scientific_name": "Polianthes tuberosa",
+      "wikipedia_zh": "晚香玉"
+    },
+    {
+      "slug": "muxiuqiu",
+      "title_zh": "木绣球",
+      "scientific_name": "Viburnum macrocephalum",
+      "wikipedia_zh": "木绣球"
+    },
+    {
+      "slug": "luoshi",
+      "title_zh": "络石",
+      "scientific_name": "Trachelospermum jasminoides",
+      "wikipedia_zh": "络石"
+    },
+    {
+      "slug": "loudoucai",
+      "title_zh": "耧斗菜",
+      "scientific_name": "Aquilegia viridiflora",
+      "wikipedia_zh": "耧斗菜"
+    },
+    {
+      "slug": "hebaomudan",
+      "title_zh": "荷包牡丹",
+      "scientific_name": "Lamprocapnos spectabilis",
+      "wikipedia_zh": "荷包牡丹"
+    },
+    {
+      "slug": "yuzan",
+      "title_zh": "玉簪",
+      "scientific_name": "Hosta plantaginea",
+      "wikipedia_zh": "玉簪"
+    },
+    {
+      "slug": "xuancao",
+      "title_zh": "萱草",
+      "scientific_name": "Hemerocallis fulva",
+      "wikipedia_zh": "萱草"
+    },
+    {
+      "slug": "taiyanghua",
+      "title_zh": "太阳花",
+      "scientific_name": "Portulaca grandiflora",
+      "wikipedia_zh": "太阳花"
+    },
+    {
+      "slug": "changchunhua",
+      "title_zh": "长春花",
+      "scientific_name": "Catharanthus roseus",
+      "wikipedia_zh": "长春花"
+    },
+    {
+      "slug": "meirenying",
+      "title_zh": "美女樱",
+      "scientific_name": "Verbena hybrida",
+      "wikipedia_zh": "美女樱"
+    },
+    {
+      "slug": "xunyicao",
+      "title_zh": "薰衣草",
+      "scientific_name": "Lavandula angustifolia",
+      "wikipedia_zh": "薰衣草"
+    },
+    {
+      "slug": "midie",
+      "title_zh": "迷迭香",
+      "scientific_name": "Salvia rosmarinus",
+      "wikipedia_zh": "迷迭香"
+    },
+    {
+      "slug": "luole",
+      "title_zh": "罗勒",
+      "scientific_name": "Ocimum basilicum",
+      "wikipedia_zh": "罗勒"
+    },
+    {
+      "slug": "bohe",
+      "title_zh": "薄荷",
+      "scientific_name": "Mentha haplocalyx",
+      "wikipedia_zh": "薄荷"
+    },
+    {
+      "slug": "guangyulan",
+      "title_zh": "广玉兰",
+      "scientific_name": "Magnolia grandiflora",
+      "wikipedia_zh": "广玉兰"
+    },
+    {
+      "slug": "chahua",
+      "title_zh": "茶花",
+      "scientific_name": "Camellia japonica",
+      "wikipedia_zh": "茶花"
+    },
+    {
+      "slug": "dujuan",
+      "title_zh": "杜鹃",
+      "scientific_name": "Rhododendron simsii",
+      "wikipedia_zh": "杜鹃"
+    }
+  ]
+}

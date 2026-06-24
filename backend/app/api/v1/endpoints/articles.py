@@ -12,13 +12,19 @@ from app.models.user import User
 from app.schemas.article import ArticleDetail, ArticleSummary, PaginatedResponse
 from app.schemas.contribution import ContributionCreatedResponse, ContributionSubmitRequest
 from app.services import article as article_service
+from app.services import browse as browse_service
 from app.services import contribution as contribution_service
 
 router = APIRouter(prefix="/articles", tags=["articles"])
 
 
-@router.get("", response_model=PaginatedResponse[ArticleSummary])
-async def list_articles(
+@router.get(
+    "",
+    response_model=PaginatedResponse[ArticleSummary],
+    deprecated=True,
+    summary="[已弃用] 请改用 GET /api/v1/browse/articles",
+)
+async def list_articles_deprecated(
     db: AsyncSession = Depends(get_db),
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
@@ -26,15 +32,15 @@ async def list_articles(
     family: Annotated[str | None, Query(max_length=200)] = None,
     genus: Annotated[str | None, Query(max_length=200)] = None,
 ) -> PaginatedResponse[ArticleSummary]:
-    articles, total = await article_service.list_published_articles(
+    articles, total = await browse_service.list_browse_articles(
         db,
         page=page,
         page_size=page_size,
-        tag=tag,
+        topic=tag,
         family=family,
         genus=genus,
     )
-    items = [ArticleSummary.model_validate(article) for article in articles]
+    items = [ArticleSummary.from_article(article) for article in articles]
     return PaginatedResponse.build(items, page=page, page_size=page_size, total=total)
 
 
